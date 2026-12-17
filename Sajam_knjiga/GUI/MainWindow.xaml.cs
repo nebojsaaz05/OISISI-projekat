@@ -7,7 +7,7 @@ using Sajam_knjiga.Core.Observer;
 using Sajam_knjiga.Core.Utils;      
 using System.Collections.ObjectModel;
 using System.Windows;
-// Po uzoru na MainWindow iz CRUDExample (vjezbe 6)
+// Po uzoru na MainWindow iz MVCExample (vjezbe 7)
 
 namespace GUI
 {
@@ -73,10 +73,10 @@ namespace GUI
             }
             else
             {
-                Autor? autor = _autorController.GetAutorById(SelectedAutor.Id);   // IZMJENA
+                Autor? autor = _autorController.GetAutorById(SelectedAutor.Id); 
                 if (autor != null)
                 {
-                    UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);   // IZMJENA
+                    UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);   
                     updateAutor.Show();
                 }
             }
@@ -90,7 +90,7 @@ namespace GUI
             }
             else
             {
-                _autorController.Delete(SelectedAutor.Id);   // IZMJENA: metoda u controlleru se zove Delete
+                _autorController.Delete(SelectedAutor.Id); 
             }
         }
 
