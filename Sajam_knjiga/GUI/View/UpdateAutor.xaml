@@ -55,10 +55,11 @@
                  Text="{Binding Path=Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
-        <TextBox Grid.Row="2" Grid.Column="1" 
-                 Text="{Binding Path=Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 Margin="0 0 0 20"></TextBox>
+        <!-- DatePicker: Microsoft dokumentacija (System.Windows.Controls.DatePicker) -->
+        <DatePicker Grid.Row="2" Grid.Column="1"
+            SelectedDate="{Binding Path=Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+            Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+            Margin="0 0 0 20"/>
         <TextBox Grid.Row="3" Grid.Column="1" 
                  Text="{Binding Path=Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
