@@ -67,7 +67,8 @@ namespace GUI
             if (Tabovi.SelectedIndex == 1)   // Autori
             {
                 AddAutor addAutor = new AddAutor(_autorController);
-                addAutor.Show();
+                addAutor.Owner = this;          // Microsoft dokumentacija: Window.Owner
+                addAutor.ShowDialog();          // Microsoft dokumentacija: Window.ShowDialog (modalan dijalog)
             }
         }
 
@@ -85,7 +86,8 @@ namespace GUI
                     if (autor != null)
                     {
                         UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);
-                        updateAutor.Show();
+                        updateAutor.Owner = this;          // Microsoft dokumentacija: Window.Owner
+                        updateAutor.ShowDialog();          // Microsoft dokumentacija: Window.ShowDialog (modalan dijalog)
                     }
                 }
             }

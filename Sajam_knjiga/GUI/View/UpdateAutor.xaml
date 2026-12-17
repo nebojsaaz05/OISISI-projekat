@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
         mc:Ignorable="d"
-        Title="Izmena autora" Height="650" Width="400">
+        Title="Izmena autora" Height="650" Width="400"
+        WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
             <StackPanel>
@@ -55,10 +56,11 @@
                  Text="{Binding Path=Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
-        <TextBox Grid.Row="2" Grid.Column="1" 
-                 Text="{Binding Path=Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
-                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
-                 Margin="0 0 0 20"></TextBox>
+        <!-- DatePicker: Microsoft dokumentacija (System.Windows.Controls.DatePicker) -->
+        <DatePicker Grid.Row="2" Grid.Column="1"
+            SelectedDate="{Binding Path=Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+            Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+            Margin="0 0 0 20"/>
         <TextBox Grid.Row="3" Grid.Column="1" 
                  Text="{Binding Path=Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
@@ -92,6 +94,7 @@
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
 
-        <Button Grid.Row="11" Grid.Column="0" Grid.ColumnSpan="2" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Update_Click">Potvrdi</Button>
+        <Button Grid.Row="11" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Cancel_Click">Odustani</Button>
+        <Button Grid.Row="11" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Update_Click">Potvrdi</Button>
     </Grid>
 </Window>

@@ -166,11 +166,11 @@ namespace GUI.DTO
         }
 
         // Validacija po uzoru na VehicleDTO iz ValidationExample (vjezbe 8)
-        public string? Error => null;
+        public string Error => null;
 
         private Regex _EmailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
 
-        public string? this[string columnName]
+        public string this[string columnName]
         {
             get
             {
