@@ -24,6 +24,7 @@ namespace GUI
         private readonly AutorDAO _autorDao;
         private readonly KnjigaDAO _knjigaDao;
         private readonly AutorController _autorController;
+        private readonly KnjigaController _knjigaController;
 
         public MainWindow()
         {
@@ -43,7 +44,8 @@ namespace GUI
             _autorController = new AutorController(_autorDao, _adresaDao);
             _autorController.Subscribe(this);
 
-            _knjigaDao.KnjigaSubject.Subscribe(this);
+            _knjigaController = new KnjigaController(_knjigaDao);
+            _knjigaController.Subscribe(this);
 
             Update();
         }
@@ -55,7 +57,7 @@ namespace GUI
                 Autori.Add(new AutorDTO(autor));
 
             Knjige.Clear();
-            foreach (Knjiga knjiga in _knjigaDao.GetAllKnjige())
+            foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
                 Knjige.Add(new KnjigaDTO(knjiga));
         }
 
