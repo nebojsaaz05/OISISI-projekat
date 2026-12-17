@@ -17,18 +17,34 @@
         <!-- #toolbar - po uzoru na ObservableCollectionExample (vjezbe 6), mnemonici po uzoru na vjezbe 8 -->
         <ToolBar DockPanel.Dock="Top">
             <Button Click="Dodaj_Click" ToolTip="Dodaj (Ctrl+N)">
-                <AccessText>_Dodaj</AccessText>
+                <StackPanel Orientation="Horizontal">
+                    <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    <AccessText>_Dodaj</AccessText>
+                </StackPanel>
             </Button>
             <Button Click="Izmeni_Click" ToolTip="Izmijeni (Ctrl+E)">
-                <AccessText>_Izmijeni</AccessText>
+                <StackPanel Orientation="Horizontal">
+                    <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    <AccessText>_Izmijeni</AccessText>
+                </StackPanel>
             </Button>
             <Button Click="Obrisi_Click" ToolTip="Obriši (Ctrl+B)">
-                <AccessText>_Obriši</AccessText>
+                <StackPanel Orientation="Horizontal">
+                    <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    <AccessText>_Obriši</AccessText>
+                </StackPanel>
             </Button>
             <Separator/>
             <TextBox x:Name="PretragaTextBox" Width="200" ToolTip="Unesite kriterijum pretrage"/>
             <Button Click="Pretraga_Click" ToolTip="Pretraži (Ctrl+F)">
-                <AccessText>_Pretraži</AccessText>
+                <StackPanel Orientation="Horizontal">
+                    <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    <AccessText>_Pretraži</AccessText>
+                </StackPanel>
             </Button>
         </ToolBar>
 
