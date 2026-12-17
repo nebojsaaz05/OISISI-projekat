@@ -22,7 +22,7 @@
             <Button Click="Izmeni_Click" ToolTip="Izmijeni (Ctrl+E)">
                 <AccessText>_Izmijeni</AccessText>
             </Button>
-            <Button Click="Obrisi_Click" ToolTip="Obriši (Ctrl+D)">
+            <Button Click="Obrisi_Click" ToolTip="Obriši (Ctrl+B)">
                 <AccessText>_Obriši</AccessText>
             </Button>
             <Separator/>
