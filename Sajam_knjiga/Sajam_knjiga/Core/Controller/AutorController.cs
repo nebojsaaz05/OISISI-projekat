@@ -1,0 +1,56 @@
+﻿using Sajam_knjiga.Core.DAO;
+using Sajam_knjiga.Core.Model;
+using Sajam_knjiga.Core.Observer;
+
+namespace Sajam_knjiga.Core.Controller
+{
+    // Po uzoru na VehiclesController iz MVCExample (vjezbe 7).
+    // Razlika: DAO-e prima kroz konstruktor umjesto da ih sam pravi,
+    // jer AdresaDAO dijele autori i posetioci (jedna lista adresa u memoriji).
+    public class AutorController
+    {
+        private readonly AutorDAO _autorDao;
+        private readonly AdresaDAO _adresaDao;
+
+        public AutorController(AutorDAO autorDao, AdresaDAO adresaDao)
+        {
+            _autorDao = autorDao;
+            _adresaDao = adresaDao;
+        }
+
+        public List<Autor> GetAllAutori()
+        {
+            return _autorDao.GetAllAutori();
+        }
+
+        public Autor? GetAutorById(int id)
+        {
+            return _autorDao.GetAutorById(id);
+        }
+
+        public void Add(Autor autor, Adresa adresa)
+        {
+            _adresaDao.AddAdresa(adresa);
+            autor.AdresaId = adresa.Id;
+            autor.Adresa = adresa;
+            _autorDao.AddAutor(autor);
+        }
+
+        public void Update(Autor autor, Adresa adresa)
+        {
+            _adresaDao.UpdateAdresa(adresa);
+            _autorDao.UpdateAutor(autor);
+        }
+
+        public void Delete(int autorId)
+        {
+            _autorDao.RemoveAutor(autorId);
+        }
+
+        public void Subscribe(IObserver observer)
+        {
+            _autorDao.AutorSubject.Subscribe(observer);
+        }
+
+    }
+}
