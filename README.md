@@ -13,5 +13,9 @@ Student 2 - Mila Damjanovic
 - Autori u konzoli: #prikaz_autora, #dodavanje_autora, #izmena_autora, #brisanje_autora
 - Knjige u konzoli: #prikaz_knjiga, #brisanje_knjige
 - GUI: WPF projekat, zajednicki Data folder, Observer, AutorDTO, KnjigaDTO
-- #glavni_prozor, #toolbar, #prikaz_autora, #prikaz_knjiga
-- #dodavanje_autora, #izmena_autora, #brisanje_autora  
+- MVC: AutorController, KnjigaController
+- #glavni_prozor
+- #toolbar (ikonice, tooltipovi, mnemonici, akceleratori Ctrl+N/E/B/F, rad nad aktivnim tabom)
+- #prikaz_autora, #prikaz_knjiga
+- #dodavanje_autora, #izmena_autora (modalni dijalozi, DatePicker, validacija)
+- #brisanje_autora, #brisanje_knjige (potvrda Da/Ne, brisanje veza sa autorima, listama zelja i kupovinama)
