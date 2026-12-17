@@ -7,6 +7,7 @@ using Sajam_knjiga.Core.Observer;
 using Sajam_knjiga.Core.Utils;      
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Input;
 // Po uzoru na MainWindow iz MVCExample (vjezbe 7)
 
 namespace GUI
@@ -63,41 +64,70 @@ namespace GUI
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            AddAutor addAutor = new AddAutor(_autorController);
-            addAutor.Show();
+            if (Tabovi.SelectedIndex == 1)   // Autori
+            {
+                AddAutor addAutor = new AddAutor(_autorController);
+                addAutor.Show();
+            }
         }
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedAutor == null)
+            if (Tabovi.SelectedIndex == 1)
             {
-                MessageBox.Show("Izaberite autora kog želite da izmijenite!");
-            }
-            else
-            {
-                Autor? autor = _autorController.GetAutorById(SelectedAutor.Id); 
-                if (autor != null)
+                if (SelectedAutor == null)
                 {
-                    UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);   
-                    updateAutor.Show();
+                    MessageBox.Show("Izaberite autora kog želite da izmijenite!");
+                }
+                else
+                {
+                    Autor? autor = _autorController.GetAutorById(SelectedAutor.Id);
+                    if (autor != null)
+                    {
+                        UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);
+                        updateAutor.Show();
+                    }
                 }
             }
         }
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
-            if (SelectedAutor == null)
+            if (Tabovi.SelectedIndex == 1)
             {
-                MessageBox.Show("Izaberite autora kog želite da obrišete!");
+                if (SelectedAutor == null)
+                {
+                    MessageBox.Show("Izaberite autora kog želite da obrišete!");
+                }
+                else
+                {
+                    _autorController.Delete(SelectedAutor.Id);
+                }
             }
-            else
+            else if (Tabovi.SelectedIndex == 2)  
             {
-                _autorController.Delete(SelectedAutor.Id); 
+                if (SelectedKnjiga == null)
+                    MessageBox.Show("Izaberite knjigu koju želite da obrišete!");
+                else
+                    _knjigaController.Delete(SelectedKnjiga.Id);
             }
         }
 
         private void Pretraga_Click(object sender, RoutedEventArgs e)
         {
+        }
+
+        // Akceleratori po uzoru na LocalizationExample (vjezbe 8)
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.N))
+                Dodaj_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.E))
+                Izmeni_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D))
+                Obrisi_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.F))
+                Pretraga_Click(sender, e);
         }
 
     }
