@@ -1,31 +1,29 @@
 ﻿using GUI.DTO;
+using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.DAO;
 using Sajam_knjiga.Core.Model;
 using System.Windows;
 
-// Po uzoru na AddVehicle iz CRUDExample (vjezbe 6)
+// Po uzoru na AddVehicle iz MVCExample (vjezbe 7)
 namespace GUI.View
 {
     public partial class UpdateAutor : Window
     {
         public AutorDTO Autor { get; set; }
 
-        private AutorDAO autorDAO;
-        private AdresaDAO adresaDAO;
+        private AutorController autorController;
 
-        public UpdateAutor(AutorDAO autorDAO, AdresaDAO adresaDAO, Autor autor)
+        public UpdateAutor(AutorController autorController, Autor autor)
         {
             InitializeComponent();
             DataContext = this;
             Autor = new AutorDTO(autor);   // forma se popuni podacima autora (konstruktor iz vjezbi 5)
-            this.autorDAO = autorDAO;
-            this.adresaDAO = adresaDAO;
+            this.autorController = autorController;
         }
 
         private void Update_Click(object sender, RoutedEventArgs e)
         {
-            adresaDAO.UpdateAdresa(Autor.ToAdresa());   // ista adresa (isti AdresaId), novi podaci
-            autorDAO.UpdateAutor(Autor.ToAutor());      // isti Id, novi podaci
+            autorController.Update(Autor.ToAutor(), Autor.ToAdresa());
             Close();
         }
 

@@ -1,39 +1,30 @@
 ﻿using GUI.DTO;
+using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.DAO;
 using Sajam_knjiga.Core.Model;
 using System.Windows;
 
-// Po uzoru na AddVehicle iz CRUDExample (vjezbe 6)
+// Po uzoru na AddVehicle iz MVCExample (vjezbe 7)
 namespace GUI.View
 {
     public partial class AddAutor : Window
     {
         public AutorDTO Autor { get; set; }
 
-        private AutorDAO autorDAO;
-        private AdresaDAO adresaDAO;
+        private AutorController autorController;
 
-        public AddAutor(AutorDAO autorDAO, AdresaDAO adresaDAO)
+        public AddAutor(AutorController autorController)
         {
             InitializeComponent();
             DataContext = this;
             Autor = new AutorDTO();
-            this.autorDAO = autorDAO;
-            this.adresaDAO = adresaDAO;
+            this.autorController = autorController;
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            // isti redoslijed kao AddAutor u AutorConsoleView:
-            // adresa se snima prva da dobije ID
-            Adresa adresa = Autor.ToAdresa();
-            adresaDAO.AddAdresa(adresa);
-            Autor.AdresaId = adresa.Id;
-
-            Autor autor = Autor.ToAutor();
-            autor.Adresa = adresa;
-            autorDAO.AddAutor(autor);
-
+            // redoslijed adresa -> autor je sada u AutorController.Add
+            autorController.Add(Autor.ToAutor(), Autor.ToAdresa());
             Close();
         }
 

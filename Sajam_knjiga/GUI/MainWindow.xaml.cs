@@ -1,5 +1,6 @@
 ﻿using GUI.DTO;
 using GUI.View;
+using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.DAO;      
 using Sajam_knjiga.Core.Model;      
 using Sajam_knjiga.Core.Observer;
@@ -22,6 +23,7 @@ namespace GUI
         private readonly AutorKnjigaDAO _autorKnjigaDao;
         private readonly AutorDAO _autorDao;
         private readonly KnjigaDAO _knjigaDao;
+        private readonly AutorController _autorController;
 
         public MainWindow()
         {
@@ -38,7 +40,9 @@ namespace GUI
             _knjigaDao = new KnjigaDAO(_autorKnjigaDao);
             Povezivanje.PoveziAutore(_autorDao, _adresaDao, _knjigaDao, _autorKnjigaDao);
 
-            _autorDao.AutorSubject.Subscribe(this);
+            _autorController = new AutorController(_autorDao, _adresaDao);
+            _autorController.Subscribe(this);
+
             _knjigaDao.KnjigaSubject.Subscribe(this);
 
             Update();
@@ -47,7 +51,7 @@ namespace GUI
         public void Update()
         {
             Autori.Clear();
-            foreach (Autor autor in _autorDao.GetAllAutori())
+            foreach (Autor autor in _autorController.GetAllAutori())
                 Autori.Add(new AutorDTO(autor));
 
             Knjige.Clear();
@@ -57,7 +61,7 @@ namespace GUI
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
         {
-            AddAutor addAutor = new AddAutor(_autorDao, _adresaDao);
+            AddAutor addAutor = new AddAutor(_autorController);
             addAutor.Show();
         }
 
@@ -69,10 +73,10 @@ namespace GUI
             }
             else
             {
-                Autor? autor = _autorDao.GetAutorById(SelectedAutor.Id);
+                Autor? autor = _autorController.GetAutorById(SelectedAutor.Id);   // IZMJENA
                 if (autor != null)
                 {
-                    UpdateAutor updateAutor = new UpdateAutor(_autorDao, _adresaDao, autor);
+                    UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);   // IZMJENA
                     updateAutor.Show();
                 }
             }
@@ -86,7 +90,7 @@ namespace GUI
             }
             else
             {
-                _autorDao.RemoveAutor(SelectedAutor.Id);
+                _autorController.Delete(SelectedAutor.Id);   // IZMJENA: metoda u controlleru se zove Delete
             }
         }
 
