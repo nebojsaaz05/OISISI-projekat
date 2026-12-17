@@ -120,6 +120,7 @@ namespace GUI
                 }
                 else
                 {
+                    // Dijalog potvrde po uzoru na vjezbe 8 (Dijalozi)
                     MessageBoxResult result = MessageBox.Show(
                         "Da li ste sigurni da želite da obrišete knjigu?",
                         "Brisanje knjige",
@@ -127,7 +128,7 @@ namespace GUI
                         MessageBoxImage.Warning);
 
                     if (result == MessageBoxResult.Yes)
-                        _autorController.Delete(SelectedKnjiga.Id);
+                        _knjigaController.Delete(SelectedKnjiga.Id);
                 }
             }
         }
