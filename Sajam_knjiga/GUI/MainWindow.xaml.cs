@@ -26,6 +26,8 @@ namespace GUI
         private readonly KnjigaDAO _knjigaDao;
         private readonly AutorController _autorController;
         private readonly KnjigaController _knjigaController;
+        private readonly PosetilacKnjigaDAO _listaZeljaDao;
+        private readonly PosetilacKnjigaDAO _kupovineDao;
 
         public MainWindow()
         {
@@ -39,7 +41,9 @@ namespace GUI
             _adresaDao = new AdresaDAO();
             _autorKnjigaDao = new AutorKnjigaDAO();
             _autorDao = new AutorDAO(_adresaDao, _autorKnjigaDao);
-            _knjigaDao = new KnjigaDAO(_autorKnjigaDao);
+            _listaZeljaDao = new PosetilacKnjigaDAO("posetilacKnjigaLP.txt");
+            _kupovineDao = new PosetilacKnjigaDAO("posetilacKnjigaSK.txt");
+            _knjigaDao = new KnjigaDAO(_autorKnjigaDao, _listaZeljaDao, _kupovineDao);
             Povezivanje.PoveziAutore(_autorDao, _adresaDao, _knjigaDao, _autorKnjigaDao);
 
             _autorController = new AutorController(_autorDao, _adresaDao);
