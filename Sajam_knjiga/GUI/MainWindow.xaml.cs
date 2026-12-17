@@ -101,15 +101,34 @@ namespace GUI
                 }
                 else
                 {
-                    _autorController.Delete(SelectedAutor.Id);
+                    // Dijalog potvrde po uzoru na vjezbe 8 (Dijalozi)
+                    MessageBoxResult result = MessageBox.Show(
+                        "Da li ste sigurni da želite da obrišete autora?",
+                        "Brisanje autora",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (result == MessageBoxResult.Yes)
+                        _autorController.Delete(SelectedAutor.Id);
                 }
             }
             else if (Tabovi.SelectedIndex == 2)  
             {
                 if (SelectedKnjiga == null)
+                {
                     MessageBox.Show("Izaberite knjigu koju želite da obrišete!");
+                }
                 else
-                    _knjigaController.Delete(SelectedKnjiga.Id);
+                {
+                    MessageBoxResult result = MessageBox.Show(
+                        "Da li ste sigurni da želite da obrišete knjigu?",
+                        "Brisanje knjige",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (result == MessageBoxResult.Yes)
+                        _autorController.Delete(SelectedKnjiga.Id);
+                }
             }
         }
 
@@ -124,7 +143,7 @@ namespace GUI
                 Dodaj_Click(sender, e);
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.E))
                 Izmeni_Click(sender, e);
-            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D))
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.B)) // B umjesto D: D je mnemonik za _Dodaj
                 Obrisi_Click(sender, e);
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.F))
                 Pretraga_Click(sender, e);
