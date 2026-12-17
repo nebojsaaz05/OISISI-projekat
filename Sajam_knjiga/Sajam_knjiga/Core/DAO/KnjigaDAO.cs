@@ -17,10 +17,14 @@ public class KnjigaDAO
     private readonly Storage<Knjiga> _storage;
     private readonly AutorKnjigaDAO _autorKnjigaDao;
     public Subject KnjigaSubject { get; } = new();
+    private readonly PosetilacKnjigaDAO _listaZeljaDao;
+    private readonly PosetilacKnjigaDAO _kupovineDao;
 
-    public KnjigaDAO(AutorKnjigaDAO autorKnjigaDao) // kad brisem knjigu moram obrisati i njene veze sa autorima
+    public KnjigaDAO(AutorKnjigaDAO autorKnjigaDao, PosetilacKnjigaDAO listaZeljaDao, PosetilacKnjigaDAO kupovineDao) // kad brisem knjigu moram obrisati i njene veze sa autorima
     {
         _autorKnjigaDao = autorKnjigaDao;
+        _listaZeljaDao = listaZeljaDao;
+        _kupovineDao = kupovineDao;
         _storage = new Storage<Knjiga>("knjige.txt");
         _knjige = _storage.Load();
     }
@@ -59,12 +63,15 @@ public class KnjigaDAO
         return staraKnjiga;
     }
 
+    //Pri brisanju knjige brise i njene veze sa autorima, listama zelja i kupovinama
     public Knjiga? RemoveKnjiga(int id)
     {
         Knjiga? knjiga = GetKnjigaById(id);
         if (knjiga is null) return null;
 
         _autorKnjigaDao.RemoveByKnjiga(id); // brise veze knjige sa autorima
+        _listaZeljaDao.RemoveByKnjiga(id);  // brise knjigu sa liste zelja posetilaca
+        _kupovineDao.RemoveByKnjiga(id);    // brise knjigu iz kupovina posetilaca
 
         _knjige.Remove(knjiga);
         _storage.Save(_knjige);

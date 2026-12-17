@@ -12,7 +12,7 @@ class Program
         PosetilacKnjigaDAO posetilacKnjigaLZ = new PosetilacKnjigaDAO("posetilacKnjigaLP.txt");
         PosetilacKnjigaDAO posetilacKnjigaSK = new PosetilacKnjigaDAO("posetilacKnjigaSK.txt");
         AutorDAO autorDao = new AutorDAO(adresaDao, autorKnjigaDao);
-        KnjigaDAO knjigaDao = new KnjigaDAO(autorKnjigaDao);
+        KnjigaDAO knjigaDao = new KnjigaDAO(autorKnjigaDao, posetilacKnjigaLZ, posetilacKnjigaSK);
         PosetilacDAO posetilacDao = new PosetilacDAO(adresaDao, posetilacKnjigaLZ, posetilacKnjigaSK);
 
         Povezivanje.PoveziAutore(autorDao, adresaDao, knjigaDao, autorKnjigaDao);
