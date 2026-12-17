@@ -6,21 +6,30 @@
         xmlns:local="clr-namespace:GUI"
         mc:Ignorable="d"
         Title="Sajam knjiga"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen"
+        KeyDown="Window_KeyDown">
     
     <DockPanel>
         <!-- #menu_bar extra nena -->
         <Menu DockPanel.Dock="Top">
         </Menu>
 
-        <!-- #toolbar (Student 2) - po uzoru na ObservableCollectionExample (vjezbe 6) -->
+        <!-- #toolbar - po uzoru na ObservableCollectionExample (vjezbe 6), mnemonici po uzoru na vjezbe 8 -->
         <ToolBar DockPanel.Dock="Top">
-            <Button Click="Dodaj_Click" ToolTip="Dodaj">Dodaj</Button>
-            <Button Click="Izmeni_Click" ToolTip="Izmijeni">Izmijeni</Button>
-            <Button Click="Obrisi_Click" ToolTip="Obriši">Obriši</Button>
+            <Button Click="Dodaj_Click" ToolTip="Dodaj (Ctrl+N)">
+                <AccessText>_Dodaj</AccessText>
+            </Button>
+            <Button Click="Izmeni_Click" ToolTip="Izmijeni (Ctrl+E)">
+                <AccessText>_Izmijeni</AccessText>
+            </Button>
+            <Button Click="Obrisi_Click" ToolTip="Obriši (Ctrl+D)">
+                <AccessText>_Obriši</AccessText>
+            </Button>
             <Separator/>
             <TextBox x:Name="PretragaTextBox" Width="200" ToolTip="Unesite kriterijum pretrage"/>
-            <Button Click="Pretraga_Click" ToolTip="Pretraži">Pretraži</Button>
+            <Button Click="Pretraga_Click" ToolTip="Pretraži (Ctrl+F)">
+                <AccessText>_Pretraži</AccessText>
+            </Button>
         </ToolBar>
 
         <!-- #status_bar extra nena -->
