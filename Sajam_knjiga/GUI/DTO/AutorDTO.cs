@@ -1,10 +1,11 @@
-﻿using System.ComponentModel;
-using Sajam_knjiga.Core.Model;
+﻿using Sajam_knjiga.Core.Model;
+using System.ComponentModel;
+using System.Text.RegularExpressions;
 
-// Po uzoru na VehicleDTO iz CRUDExample (vjezbe 5 i 6)
+// Po uzoru na VehicleDTO iz CRUDExample (vjezbe 5 i 6 i 8 (validacija))
 namespace GUI.DTO
 {
-    public class AutorDTO : INotifyPropertyChanged
+    public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
         public int AdresaId { get; set; }
@@ -161,6 +162,66 @@ namespace GUI.DTO
                     drzava = value;
                     OnPropertyChanged("Drzava");
                 }
+            }
+        }
+
+        // Validacija po uzoru na VehicleDTO iz ValidationExample (vjezbe 8)
+        public string? Error => null;
+
+        private Regex _EmailRegex = new Regex(@"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
+        public string? this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Ime" && string.IsNullOrEmpty(Ime)) return "Ime je obavezno";
+                if (columnName == "Prezime" && string.IsNullOrEmpty(Prezime)) return "Prezime je obavezno";
+                if (columnName == "Telefon" && string.IsNullOrEmpty(Telefon)) return "Telefon je obavezan";
+                if (columnName == "BrojLicneKarte" && string.IsNullOrEmpty(BrojLicneKarte)) return "Broj lične karte je obavezan";
+                if (columnName == "Ulica" && string.IsNullOrEmpty(Ulica)) return "Ulica je obavezna";
+                if (columnName == "Broj" && string.IsNullOrEmpty(Broj)) return "Broj je obavezan";
+                if (columnName == "Grad" && string.IsNullOrEmpty(Grad)) return "Grad je obavezan";
+                if (columnName == "Drzava" && string.IsNullOrEmpty(Drzava)) return "Država je obavezna";
+
+                if (columnName == "Email")
+                {
+                    if (string.IsNullOrEmpty(Email))
+                        return "E-mail je obavezan";
+
+                    Match match = _EmailRegex.Match(Email);
+                    if (!match.Success)
+                        return "E-mail nije u ispravnom formatu";
+                }
+                else if (columnName == "GodineIskustva")
+                {
+                    if (GodineIskustva < 0)
+                        return "Godine iskustva ne mogu biti negativne";
+                }
+                else if (columnName == "DatumRodjenja")
+                {
+                    if (DatumRodjenja > DateTime.Today)
+                        return "Datum rođenja ne može biti u budućnosti";
+                }
+                return null;
+            }
+        }
+
+        private readonly string[] _validatedProperties =
+        {
+            "Ime", "Prezime", "DatumRodjenja", "Telefon", "Email", "BrojLicneKarte",
+            "GodineIskustva", "Ulica", "Broj", "Grad", "Drzava"
+        };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                        return false;
+                }
+                return true;
             }
         }
 

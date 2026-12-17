@@ -21,9 +21,15 @@ namespace GUI.View
 
         private void Add_Click(object sender, RoutedEventArgs e)
         {
-            // redoslijed adresa -> autor je sada u AutorController.Add
-            autorController.Add(Autor.ToAutor(), Autor.ToAdresa());
-            Close();
+            if (Autor.IsValid)
+            {
+                autorController.Add(Autor.ToAutor(), Autor.ToAdresa());
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Autor ne može biti dodat. Nisu sva polja validno popunjena.");
+            }
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)

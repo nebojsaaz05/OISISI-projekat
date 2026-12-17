@@ -22,8 +22,16 @@ namespace GUI.View
 
         private void Update_Click(object sender, RoutedEventArgs e)
         {
-            autorController.Update(Autor.ToAutor(), Autor.ToAdresa());
-            Close();
+            if (Autor.IsValid)
+            {
+                autorController.Update(Autor.ToAutor(), Autor.ToAdresa());
+                Close();
+            }
+            else
+            {
+                MessageBox.Show("Autor ne može biti izmijenjen. Nisu sva polja validno popunjena.");
+            }
+            
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
