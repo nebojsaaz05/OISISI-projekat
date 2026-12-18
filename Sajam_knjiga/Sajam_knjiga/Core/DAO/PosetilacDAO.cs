@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Sajam_knjiga.Core.Model;
 using Sajam_knjiga.Core.Storage;
+using Sajam_knjiga.Core.Observer;
 
 namespace Sajam_knjiga.Core.DAO;
 
@@ -13,7 +14,9 @@ public class PosetilacDAO
     private readonly AdresaDAO _adresaDao;
     private readonly PosetilacKnjigaDAO _posetilacKnjigaDaoLz;
     private readonly PosetilacKnjigaDAO _posetilacKnjigaDaoSk;
-    
+
+    public Subject PosetilacSubject { get; } = new();
+
     public PosetilacDAO(AdresaDAO adresaDao, PosetilacKnjigaDAO listaZeljaDao, PosetilacKnjigaDAO spisakKupovinaDao)
     {
         _adresaDao = adresaDao;
@@ -34,6 +37,7 @@ public class PosetilacDAO
         posetilac.Id = GenerateId();
         _posetioci.Add(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
@@ -54,6 +58,7 @@ public class PosetilacDAO
         stariPosetilac.ProsecnaOcena = posetilac.ProsecnaOcena;
 
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return stariPosetilac;
     }
 
@@ -68,6 +73,7 @@ public class PosetilacDAO
 
         _posetioci.Remove(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
