@@ -10,10 +10,12 @@ namespace Sajam_knjiga.Core.Controller
     public class PosetilacController
     {
         private readonly PosetilacDAO _posetilacDao;
+        private readonly AdresaDAO _adresaDao;
 
-        public PosetilacController(PosetilacDAO posetilacDAO)
+        public PosetilacController(PosetilacDAO posetilacDAO, AdresaDAO adresaDao)
         {
             _posetilacDao = posetilacDAO;
+            _adresaDao = adresaDao;
         }
 
         public List<Posetilac> GetAllPosetioci()
@@ -26,13 +28,18 @@ namespace Sajam_knjiga.Core.Controller
             return _posetilacDao.GetPosetilacById(id);
         }
 
-        public void Add(Posetilac posetilac)
+        public void Add(Posetilac posetilac, Adresa adresa)
         {
+            _adresaDao.AddAdresa(adresa);
+            posetilac.AdresaId = adresa.Id;
+            posetilac.Adresa = adresa;
             _posetilacDao.AddPosetilac(posetilac);
+            
         }
 
-        public void Update(Posetilac posetilac)
+        public void Update(Posetilac posetilac, Adresa adresa)
         {
+            _adresaDao.UpdateAdresa(adresa);
             _posetilacDao.UpdatePosetilac(posetilac);
         }
 
