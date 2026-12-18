@@ -20,6 +20,9 @@ namespace GUI
         public ObservableCollection<KnjigaDTO> Knjige { get; set; } = new();
         public KnjigaDTO? SelectedKnjiga { get; set; }
 
+        public ObservableCollection<PosetilacDTO> Posetioci { get; set; } = new();
+        public PosetilacDTO? SelectedPosetilac { get; set; }
+
         private readonly AdresaDAO _adresaDao;
         private readonly AutorKnjigaDAO _autorKnjigaDao;
         private readonly AutorDAO _autorDao;
@@ -28,6 +31,9 @@ namespace GUI
         private readonly KnjigaController _knjigaController;
         private readonly PosetilacKnjigaDAO _listaZeljaDao;
         private readonly PosetilacKnjigaDAO _kupovineDao;
+
+        private readonly PosetilacDAO _posetilacDao;
+        private readonly PosetilacController _posetilacController;
 
         public MainWindow()
         {
@@ -52,6 +58,12 @@ namespace GUI
             _knjigaController = new KnjigaController(_knjigaDao);
             _knjigaController.Subscribe(this);
 
+            _posetilacDao = new PosetilacDAO(_adresaDao, _listaZeljaDao, _kupovineDao);
+            Povezivanje.PoveziPosetioce(_adresaDao, _posetilacDao);
+
+            _posetilacController = new PosetilacController(_posetilacDao, _adresaDao);
+            _posetilacController.Subscribe(this);
+
             Update();
         }
 
@@ -64,6 +76,10 @@ namespace GUI
             Knjige.Clear();
             foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
                 Knjige.Add(new KnjigaDTO(knjiga));
+
+            Posetioci.Clear();
+            foreach(Posetilac posetioc in _posetilacController.GetAllPosetioci())
+                Posetioci.Add(new PosetilacDTO(posetioc));
         }
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
