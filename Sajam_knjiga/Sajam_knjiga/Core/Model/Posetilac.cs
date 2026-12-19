@@ -105,7 +105,7 @@ public class Posetilac: ISerializable
         EMail = values[6];
         BrClanske = values[7];
         TrenutnaGodinaClanstva = int.Parse(values[8]);
-        Status = (values[9] == "P") ? StatusPosetioca.R : StatusPosetioca.V;
+        Status = (values[9] == "R") ? StatusPosetioca.R : StatusPosetioca.V;
         ProsecnaOcena = double.Parse(values[10]);
     }
 }

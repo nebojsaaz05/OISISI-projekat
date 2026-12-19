@@ -4,10 +4,14 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI"
+        xmlns:conv="clr-namespace:GUI.Converters"
         mc:Ignorable="d"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen"
         KeyDown="Window_KeyDown">
+    <Window.Resources>
+        <conv:StatusPosetiocaConverter x:Key="StatusConverter"/>
+    </Window.Resources>
     
     <DockPanel>
         <!-- #menu_bar extra nena -->
@@ -62,14 +66,11 @@
                           SelectionMode="Single"
                           IsReadOnly="True">
                     <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj clanske" Binding="{Binding BrClanske}" Width="*"/>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"/>
-                        <DataGridTextColumn Header="Broj clanske" Binding="{Binding BrClanske}" Width="*"/>
-                        <DataGridTextColumn Header="E-mail" Binding="{Binding EMail}" Width="2*"/>
-                        <DataGridTextColumn Header="Prosecna ocena" Binding="{Binding ProsecnaOcena}" Width="2*"/>
-                        <DataGridTextColumn Header="Trenutna godina clanstva" Binding="{Binding TrenutnaGodinaClanstva}" Width="*"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding PunaAdresa}"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status, Converter={StaticResource StatusConverter}}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
                           
