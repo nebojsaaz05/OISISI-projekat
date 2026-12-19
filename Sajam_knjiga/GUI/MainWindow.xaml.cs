@@ -7,7 +7,9 @@ using Sajam_knjiga.Core.Observer;
 using Sajam_knjiga.Core.Utils;      
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 // Po uzoru na MainWindow iz MVCExample (vjezbe 7)
 
 namespace GUI
@@ -34,6 +36,8 @@ namespace GUI
 
         private readonly PosetilacDAO _posetilacDao;
         private readonly PosetilacController _posetilacController;
+
+        private DispatcherTimer timer;
 
         public MainWindow()
         {
@@ -64,6 +68,11 @@ namespace GUI
             _posetilacController = new PosetilacController(_posetilacDao, _adresaDao);
             _posetilacController.Subscribe(this);
 
+
+            AzurirajVreme();
+            timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            timer.Tick += (s, e) => AzurirajVreme();
+            timer.Start();
             Update();
         }
 
@@ -234,6 +243,17 @@ namespace GUI
                 Obrisi_Click(sender, e);
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.F))
                 Pretraga_Click(sender, e);
+        }
+
+        private void AzurirajVreme()
+        {
+            txtDatumVreme.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            timer.Stop();
+            base.OnClosed(e);
         }
 
     }
