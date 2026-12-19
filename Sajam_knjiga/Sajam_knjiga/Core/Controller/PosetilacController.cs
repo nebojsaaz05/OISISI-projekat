@@ -52,5 +52,10 @@ namespace Sajam_knjiga.Core.Controller
         {
             _posetilacDao.PosetilacSubject.Subscribe(observer);
         }
+
+        public void Save()
+        {
+            _posetilacDao.Save();
+        }
     }
 }

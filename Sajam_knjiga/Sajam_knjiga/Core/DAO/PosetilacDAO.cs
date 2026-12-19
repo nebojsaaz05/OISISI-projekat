@@ -86,4 +86,12 @@ public class PosetilacDAO
     {
         return _posetioci;
     }
+
+    public void Save()
+    {
+        _posetilacKnjigaDaoLz.Save();
+        _posetilacKnjigaDaoSk.Save();
+        _adresaDao.Save();
+        _storage.Save(_posetioci);
+    }
 }

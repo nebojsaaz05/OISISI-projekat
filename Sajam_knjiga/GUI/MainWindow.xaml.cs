@@ -174,7 +174,7 @@ namespace GUI
             {
                 if (SelectedPosetilac == null)
                 {
-                    MessageBox.Show("Izaberite autora kog zelite da obrisete");
+                    MessageBox.Show("Izaberite posetioca kog zelite da obrisete");
                 }
                 else
                 {
@@ -232,6 +232,26 @@ namespace GUI
         {
         }
 
+        private void AboutWindow(object sender, RoutedEventArgs e)
+        {
+            About about = new About();
+            about.Owner = this;
+            about.ShowDialog();
+        }
+
+        private void Save(object sender, RoutedEventArgs e)
+        {
+            _autorController.Save();
+            _knjigaController.Save();
+            _posetilacController.Save();
+            MessageBox.Show("Svi podaci su sacuvani, YUPII");
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+
         // Akceleratori po uzoru na LocalizationExample (vjezbe 8)
         private void Window_KeyDown(object sender, KeyEventArgs e)
         {
@@ -243,11 +263,37 @@ namespace GUI
                 Obrisi_Click(sender, e);
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.F))
                 Pretraga_Click(sender, e);
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D1))
+            {
+                Tabovi.SelectedIndex = 0;
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D2))
+            {
+                Tabovi.SelectedIndex = 1;
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.D3))
+            {
+                Tabovi.SelectedIndex = 2;
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.A))
+            {
+                AboutWindow(sender, e);
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.S))
+            {
+                Save(sender, e);
+            }
         }
 
         private void AzurirajVreme()
         {
             txtDatumVreme.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+        }
+
+        private void PromeniTab_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is MenuItem item && int.TryParse(item.Tag?.ToString(), out int indeks))
+                Tabovi.SelectedIndex = indeks;
         }
 
         protected override void OnClosed(EventArgs e)

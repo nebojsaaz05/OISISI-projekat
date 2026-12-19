@@ -88,4 +88,9 @@ public class KnjigaDAO
     {
         return _knjige;
     }
+
+    public void Save()
+    {
+        _storage.Save(_knjige);
+    }
 }

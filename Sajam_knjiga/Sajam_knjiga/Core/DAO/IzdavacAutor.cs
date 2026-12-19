@@ -49,4 +49,9 @@ public class IzdavacAutorDAO
     {
         return _veze;
     }
+
+    public void Save()
+    {
+        _storage.Save(_veze);
+    }
 }

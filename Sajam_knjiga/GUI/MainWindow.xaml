@@ -17,6 +17,63 @@
     <DockPanel>
         <!-- #menu_bar extra nena -->
         <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" InputGestureText="Ctrl + N" Click="Dodaj_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" Click="Save" InputGestureText="Ctrl + S">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE838;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="_Posetioci" InputGestureText="Ctrl + 1" Tag="0" Click="PromeniTab_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                        </MenuItem.Icon>
+                        
+                    </MenuItem>
+                    <MenuItem Header="_Autori" InputGestureText="Ctrl + 2" Tag="1" Click="PromeniTab_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Knjige" InputGestureText="Ctrl + 3" Tag="2" Click="PromeniTab_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <MenuItem Header="_Close" InputGestureText="Alt + F4" Click="Close_Click">
+                        <MenuItem.Icon>
+                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Update" InputGestureText="Ctrl + E" Click="Izmeni_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Delete" InputGestureText="Ctrl + B" Click="Obrisi_Click">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Click="AboutWindow" InputGestureText="Ctrl + A">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
         <!-- #toolbar - po uzoru na ObservableCollectionExample (vjezbe 6), mnemonici po uzoru na vjezbe 8 -->
