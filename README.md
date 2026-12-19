@@ -1,8 +1,12 @@
 Student 1 - Nebojsa Zeljic
-- Modeli: Posetilac, Kupovina, Izdavac, PosetilacKnjiga
-- DAO: PosetilacDAO, PosetilacKnjigaDAO
-- Posetilac u konzoli: #prikaz_posetilaca ,#dodavanje_posetioca ,#izmena_posetioca, #brisanje_posetioca
-- Knjige u konzoli: #dodavanje_knjige ,#izmena_knjige
+- Modeli: Posetilac, Kupovina, Izdavac, PosetilacKnjiga, IzdavacKnjiga, IzdavacAutor
+- DAO: PosetilacDAO, PosetilacKnjigaDAO, IzdavacDAO, IzdavacAutorDAO, IzdavacKnjigaDAO
+- Posetilac u konzoli: #prikaz_posetilaca, #dodavanje_posetioca, #izmena_posetioca, #brisanje_posetioca
+- Knjige u konzoli: #dodavanje_knjige, #izmena_knjige
+- GUI: Menubar, Statusbar, About prozor
+- MVC: PosetilacController
+- Posetilac GUI: #prikaz_posetilaca, #dodavanje_posetioca, #izmena_posetioca, #brisanje_posetioca
+- Knjiga GUI:  #dodavanje_knjige, #izmena_knjige
   
 Student 2 - Mila Damjanovic
 - Modeli: Adresa, Autor, Knjiga, AutorKnjiga (#adresa, #autor, #knjiga)
