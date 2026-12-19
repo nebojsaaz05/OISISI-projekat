@@ -96,6 +96,12 @@ namespace GUI
                 addAutor.Owner = this;          // Microsoft dokumentacija: Window.Owner
                 addAutor.ShowDialog();          // Microsoft dokumentacija: Window.ShowDialog (modalan dijalog)
             }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                AddKnjiga addKnjiga = new AddKnjiga(_knjigaController);
+                addKnjiga.Owner = this;
+                addKnjiga.ShowDialog();
+            }
         }
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
@@ -131,6 +137,23 @@ namespace GUI
                         UpdateAutor updateAutor = new UpdateAutor(_autorController, autor);
                         updateAutor.Owner = this;          // Microsoft dokumentacija: Window.Owner
                         updateAutor.ShowDialog();          // Microsoft dokumentacija: Window.ShowDialog (modalan dijalog)
+                    }
+                }
+            }
+            else if (Tabovi.SelectedIndex == 2)
+            {
+                if (SelectedKnjiga == null)
+                {
+                    MessageBox.Show("Izaberite knjigu koju želite da izmijenite!");
+                }
+                else
+                {
+                    Knjiga? knjiga = _knjigaController.GetKnjigaById(SelectedKnjiga.Id);
+                    if (knjiga != null)
+                    {
+                        UpdateKnjiga updateKnjiga = new UpdateKnjiga(_knjigaController, knjiga);
+                        updateKnjiga.Owner = this;
+                        updateKnjiga.ShowDialog();
                     }
                 }
             }

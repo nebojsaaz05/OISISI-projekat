@@ -1,0 +1,69 @@
+﻿<Window x:Class="GUI.View.AddKnjiga"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        mc:Ignorable="d"
+        Title="Dodavanje knjiga" Height="650" Width="400"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="textBox" />
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
+            </StackPanel>
+        </ControlTemplate>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">ISBN</Label>
+        <Label Grid.Row="1" Grid.Column="0">Naziv</Label>
+        <Label Grid.Row="2" Grid.Column="0">Zanr</Label>
+        <Label Grid.Row="3" Grid.Column="0">Godina izdanja</Label>
+        <Label Grid.Row="4" Grid.Column="0">Cena</Label>
+        <Label Grid.Row="5" Grid.Column="0">Broj strana</Label>
+
+        <TextBox Grid.Row="0" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.Isbn, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+         Margin="0 0 0 60"></TextBox>
+        <TextBox Grid.Row="1" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+        Margin="0 0 0 60"></TextBox>
+        <TextBox Grid.Row="2" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+         Margin="0 0 0 60"></TextBox>
+        <TextBox Grid.Row="3" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+         Margin="0 0 0 60"></TextBox>
+        <TextBox Grid.Row="4" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.Cena, UpdateSourceTrigger=LostFocus, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+         Margin="0 0 0 60"></TextBox>
+        <TextBox Grid.Row="5" Grid.Column="1" 
+         Text="{Binding Path=Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+         Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+         Margin="0 0 0 60"></TextBox>
+
+        <Button Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Cancel_Click">Odustani</Button>
+        <Button Grid.Row="6" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Add_Click">Potvrdi</Button>
+
+    </Grid>
+</Window>
