@@ -69,4 +69,9 @@ public class AdresaDAO
     {
         return _adrese;
     }
+
+    public void Save()
+    {
+        _storage.Save(_adrese);
+    }
 }

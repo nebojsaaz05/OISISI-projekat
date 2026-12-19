@@ -45,5 +45,10 @@ namespace Sajam_knjiga.Core.Controller
         {
             _knjigaDao.KnjigaSubject.Subscribe(observer);
         }
+
+        public void Save()
+        {
+            _knjigaDao.Save();
+        }
     }
 }

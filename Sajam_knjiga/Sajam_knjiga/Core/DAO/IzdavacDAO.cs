@@ -73,4 +73,11 @@ public class IzdavacDAO
     {
         return _izdavaci;
     }
+
+    public void Save()
+    {
+        _izdavacKnjigaDao.Save();
+        _izdavacAutorDao.Save();
+        _storage.Save(_izdavaci);
+    }
 }

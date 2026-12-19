@@ -85,4 +85,11 @@ public class AutorDAO
     {
         return _autori;
     }
+
+    public void Save()
+    {
+        _adresaDao.Save();
+        _autorKnjigaDao.Save();
+        _storage.Save(_autori);
+    }
 }

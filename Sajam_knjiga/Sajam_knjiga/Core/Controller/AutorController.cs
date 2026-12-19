@@ -52,5 +52,10 @@ namespace Sajam_knjiga.Core.Controller
             _autorDao.AutorSubject.Subscribe(observer);
         }
 
+        public void Save()
+        {
+            _autorDao.Save();
+        }
+
     }
 }
