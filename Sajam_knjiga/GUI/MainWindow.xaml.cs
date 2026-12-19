@@ -83,8 +83,14 @@ namespace GUI
         }
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
-        {
-            if (Tabovi.SelectedIndex == 1)   // Autori
+        {   
+            if (Tabovi.SelectedIndex == 0)
+            {
+                AddPosetilac addPosetilac = new AddPosetilac(_posetilacController);
+                addPosetilac.Owner = this;
+                addPosetilac.ShowDialog();
+            }
+            else if (Tabovi.SelectedIndex == 1)   // Autori
             {
                 AddAutor addAutor = new AddAutor(_autorController);
                 addAutor.Owner = this;          // Microsoft dokumentacija: Window.Owner
@@ -94,7 +100,24 @@ namespace GUI
 
         private void Izmeni_Click(object sender, RoutedEventArgs e)
         {
-            if (Tabovi.SelectedIndex == 1)
+            if (Tabovi.SelectedIndex == 0)
+            {
+                if (SelectedPosetilac == null)
+                {
+                    MessageBox.Show("Izaberite posetioca koga zelite da izmenite");
+                }
+                else
+                {
+                    Posetilac? posetilac = _posetilacController.GetPosetilacById(SelectedPosetilac.Id);
+                    if (posetilac != null)
+                    {
+                        UpdatePosetilac updatePosetilac = new UpdatePosetilac(_posetilacController, posetilac);
+                        updatePosetilac.Owner = this;
+                        updatePosetilac.ShowDialog();
+                    }
+                }
+            }
+            else if (Tabovi.SelectedIndex == 1)
             {
                 if (SelectedAutor == null)
                 {
@@ -115,7 +138,25 @@ namespace GUI
 
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
-            if (Tabovi.SelectedIndex == 1)
+            if (Tabovi.SelectedIndex == 0)
+            {
+                if (SelectedPosetilac == null)
+                {
+                    MessageBox.Show("Izaberite autora kog zelite da obrisete");
+                }
+                else
+                {
+                    MessageBoxResult result = MessageBox.Show(
+                        "Da li ste sigurni da želite da obrišete posetioca?",
+                        "Brisanje posetioca",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning);
+
+                    if (result == MessageBoxResult.Yes)
+                        _posetilacController.Delete(SelectedPosetilac.Id);
+                }
+            }
+            else if (Tabovi.SelectedIndex == 1)
             {
                 if (SelectedAutor == null)
                 {

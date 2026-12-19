@@ -1,0 +1,121 @@
+﻿<Window x:Class="GUI.View.AddPosetilac"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GUI.View"
+        xmlns:conv="clr-namespace:GUI.Converters"
+        mc:Ignorable="d"
+        Title="Dodavanje posetioca" Height="650" Width="400"
+        WindowStartupLocation="CenterOwner">
+    <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder x:Name="textBox" />
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" />
+            </StackPanel>
+        </ControlTemplate>
+        <conv:StatusPosetiocaConverter x:Key="StatusConverter"/>
+
+    </Window.Resources>
+    <!-- Po uzoru na AddVehicle iz CRUDExample (vjezbe 6), validacija po uzoru na ValidationExample (vjezbe 8)-->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0">Ime</Label>
+        <Label Grid.Row="1" Grid.Column="0">Prezime</Label>
+        <Label Grid.Row="2" Grid.Column="0">Datum rođenja</Label>
+        <Label Grid.Row="3" Grid.Column="0">Kontakt Telefon</Label>
+        <Label Grid.Row="4" Grid.Column="0">E-mail</Label>
+        <Label Grid.Row="5" Grid.Column="0">Broj clanske karte</Label>
+        <Label Grid.Row="6" Grid.Column="0">Prosecna ocena</Label>
+        <Label Grid.Row="7" Grid.Column="0">Trenutna godina clanstva</Label>
+        <Label Grid.Row="8" Grid.Column="0">Ulica</Label>
+        <Label Grid.Row="9" Grid.Column="0">Broj</Label>
+        <Label Grid.Row="10" Grid.Column="0">Grad</Label>
+        <Label Grid.Row="11" Grid.Column="0">Država</Label>
+        <Label Grid.Row="12" Grid.Column="0">Status</Label>
+
+        <TextBox Grid.Row="0" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="1" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <!-- DatePicker: Microsoft dokumentacija (System.Windows.Controls.DatePicker) -->
+        <DatePicker Grid.Row="2" Grid.Column="1"
+            SelectedDate="{Binding Path=Posetilac.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+            Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+            Margin="0 0 0 20"/>
+        <TextBox Grid.Row="3" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.KontaktTelefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="4" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.EMail, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="5" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.BrClanske, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="6" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.ProsecnaOcena, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="7" Grid.Column="1"
+                 Text="{Binding Path=Posetilac.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="8" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="9" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="10" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <TextBox Grid.Row="11" Grid.Column="1" 
+                 Text="{Binding Path=Posetilac.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+                 Margin="0 0 0 20"></TextBox>
+        <ComboBox Grid.Row="12" Grid.Column="1"
+          ItemsSource="{Binding StatusiPosetioca}"
+          SelectedItem="{Binding Path=Posetilac.Status, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
+          Margin="0 0 0 20">
+            <ComboBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding Converter={StaticResource StatusConverter}}"/>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Grid.Row="13" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Cancel_Click">Odustani</Button>
+        <Button Grid.Row="13" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Add_Click">Potvrdi</Button>
+    </Grid>
+</Window>

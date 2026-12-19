@@ -8,7 +8,7 @@ using System.Text.RegularExpressions;
 
 namespace GUI.DTO
 {
-    public class PosetilacDTO: INotifyPropertyChanged
+    public class PosetilacDTO: INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
         public int AdresaId { get; set; }
@@ -111,8 +111,8 @@ namespace GUI.DTO
             }
         }
 
-        private StatusPosetioca status;
-        public StatusPosetioca Status
+        private StatusPosetioca? status;
+        public StatusPosetioca? Status
         {
             get { return status;  }
             set
@@ -150,6 +150,7 @@ namespace GUI.DTO
                 {
                     ulica = value;
                     OnPropertyChanged("Ulica");
+                    OnPropertyChanged("PunaAdresa");
                 }
             }
         }
@@ -164,6 +165,7 @@ namespace GUI.DTO
                 {
                     broj = value;
                     OnPropertyChanged("Broj");
+                    OnPropertyChanged("PunaAdresa");
                 }
             }
         }
@@ -178,6 +180,7 @@ namespace GUI.DTO
                 {
                     grad = value;
                     OnPropertyChanged("Grad");
+                    OnPropertyChanged("PunaAdresa");
                 }
             }
         }
@@ -192,9 +195,12 @@ namespace GUI.DTO
                 {
                     drzava = value;
                     OnPropertyChanged("Drzava");
+                    OnPropertyChanged("PunaAdresa");
                 }
             }
         }
+
+        public string PunaAdresa => $"{Ulica} {Broj}, {Grad}, {Drzava}";
 
         public string Error => null;
 
@@ -207,7 +213,7 @@ namespace GUI.DTO
                 if (columnName == "Ime" && string.IsNullOrEmpty(Ime)) return "Ime je obavezno";
                 if (columnName == "Prezime" && string.IsNullOrEmpty(Prezime)) return "Prezime je obavezno";
                 if (columnName == "KontaktTelefon" && string.IsNullOrEmpty(KontaktTelefon)) return "Kontakt telefon je obavezan";
-                if (columnName == "BrCLanske" && string.IsNullOrEmpty(BrClanske)) return "Broj clanske karte je obavezan";
+                if (columnName == "BrClanske" && string.IsNullOrEmpty(BrClanske)) return "Broj clanske karte je obavezan";
                 if (columnName == "Ulica" && string.IsNullOrEmpty(Ulica)) return "Ulica je obavezna";
                 if (columnName == "Broj" && string.IsNullOrEmpty(Broj)) return "Broj je obavezan";
                 if (columnName == "Grad" && string.IsNullOrEmpty(Grad)) return "Grad je obavezan";
@@ -229,10 +235,24 @@ namespace GUI.DTO
                         return "Prosecna ocena mora biti >= 0";
                     }
                 }
+                else if (columnName == "TrenutnaGodinaClanstva")
+                {
+                    if (TrenutnaGodinaClanstva < 0)
+                    {
+                        return "Trenutna godina clanstva ne moze biti negativna";
+                    }
+                }
                 else if (columnName == "DatumRodjenja")
                 {
                     if (DatumRodjenja > DateTime.Today)
                         return "Datum rođenja ne može biti u budućnosti";
+                }
+                else if (columnName == "Status")
+                {
+                    if (status == null)
+                    {
+                        return "Morate izabrati status";
+                    }
                 }
 
                 return null;
@@ -242,7 +262,7 @@ namespace GUI.DTO
         private readonly string[] _validatedProperties =
         {
             "Ime", "Prezime", "DatumRodjenja", "KontaktTelefon", "EMail", "BrClanske",
-            "ProsecnaOcena", "Ulica", "Broj", "Grad", "Drzava"
+            "ProsecnaOcena", "Ulica", "Broj", "Grad", "Drzava", "Status", "TrenutnaGodinaClanstva"
         };
 
         public bool IsValid
@@ -287,7 +307,7 @@ namespace GUI.DTO
 
         public Posetilac ToPosetilac()
         {
-            return new Posetilac(Id, Ime, Prezime, DateOnly.FromDateTime(DatumRodjenja), AdresaId, KontaktTelefon, EMail, BrClanske, TrenutnaGodinaClanstva, Status, ProsecnaOcena);
+            return new Posetilac(Id, Ime, Prezime, DateOnly.FromDateTime(DatumRodjenja), AdresaId, KontaktTelefon, EMail, BrClanske, TrenutnaGodinaClanstva, Status.Value, ProsecnaOcena);
         }
 
         public Adresa ToAdresa()
