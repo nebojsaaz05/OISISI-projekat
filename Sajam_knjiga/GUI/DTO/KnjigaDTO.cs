@@ -1,10 +1,12 @@
-﻿using System.ComponentModel;
-using Sajam_knjiga.Core.Model;
+﻿using Sajam_knjiga.Core.Model;
+using System.ComponentModel;
+using System.Text.RegularExpressions;
+using System.Windows.Controls;
 
 // Po uzoru na VehicleDTO iz CRUDExample (vjezbe 5 i 6)
 namespace GUI.DTO
 {
-    public class KnjigaDTO : INotifyPropertyChanged
+    public class KnjigaDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
         public int IzdavacId { get; set; }
@@ -90,6 +92,58 @@ namespace GUI.DTO
                     cena = value;
                     OnPropertyChanged("Cena");
                 }
+            }
+        }
+
+        public string Error => null;
+
+        public string this[string columnName]
+        {
+            get
+            {
+                if (columnName == "Isbn" && string.IsNullOrEmpty(Isbn)) return "Isbn je obavezan";
+                if (columnName == "Naziv" && string.IsNullOrEmpty(Naziv)) return "Naziv je obavezan";
+                if (columnName == "Zanr" && string.IsNullOrEmpty(Zanr)) return "Zanr je obavezan";
+
+                if (columnName == "GodinaIzdanja")
+                {
+                    if (GodinaIzdanja > DateTime.Today.Year)
+                        return "Godina izdanja ne može biti u budućnosti";
+                }
+                else if (columnName == "BrojStrana")
+                {
+                    if (BrojStrana <= 0)
+                    {
+                        return "Broj strana mora biti veci od 0";
+                    }
+                }
+                else if (columnName == "Cena")
+                {
+                    if (Cena <= 0)
+                    {
+                        return "Cena mora biti veca od 0";
+                    }
+                }
+
+                return null;
+            }
+        }
+
+        private readonly string[] _validatedProperties =
+        {
+            "Isbn", "Naziv", "Zanr", "GodinaIzdanja", "BrojStrana", "Cena"
+        };
+
+        public bool IsValid
+        {
+            get
+            {
+                foreach (var property in _validatedProperties)
+                {
+                    if (this[property] != null)
+                        return false;
+                }
+                return true;
             }
         }
 

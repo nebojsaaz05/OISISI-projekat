@@ -12,4 +12,10 @@
     <ProjectReference Include="..\Sajam_knjiga\Sajam_knjiga.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="View\UpdateKnjiga.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+
 </Project>
