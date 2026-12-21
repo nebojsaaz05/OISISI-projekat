@@ -80,11 +80,11 @@
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
         <TextBox Grid.Row="6" Grid.Column="1" 
-                 Text="{Binding Path=Posetilac.ProsecnaOcena, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Text="{Binding Path=Posetilac.ProsecnaOcena, UpdateSourceTrigger=LostFocus, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
         <TextBox Grid.Row="7" Grid.Column="1"
-                 Text="{Binding Path=Posetilac.TrenutnaGodinaClanstva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
+                 Text="{Binding Path=Posetilac.TrenutnaGodinaClanstva, UpdateSourceTrigger=LostFocus, ValidatesOnDataErrors=True}"
                  Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
                  Margin="0 0 0 20"></TextBox>
         <TextBox Grid.Row="8" Grid.Column="1" 
