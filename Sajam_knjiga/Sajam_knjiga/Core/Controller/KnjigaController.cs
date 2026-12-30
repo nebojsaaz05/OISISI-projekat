@@ -50,5 +50,10 @@ namespace Sajam_knjiga.Core.Controller
         {
             _knjigaDao.Save();
         }
+
+        public List<Knjiga> Search(string upit)
+        {
+            return _knjigaDao.SearchKnjige(upit);
+        }
     }
 }

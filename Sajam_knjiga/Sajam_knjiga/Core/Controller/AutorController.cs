@@ -57,5 +57,9 @@ namespace Sajam_knjiga.Core.Controller
             _autorDao.Save();
         }
 
+        public List<Autor> Search(string upit)
+        {
+            return _autorDao.SearchAutori(upit);
+        }
     }
 }

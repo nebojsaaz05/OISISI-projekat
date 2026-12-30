@@ -93,4 +93,14 @@ public class KnjigaDAO
     {
         _storage.Save(_knjige);
     }
+
+    public List<Knjiga> SearchKnjige(string upit)
+    {
+        if (string.IsNullOrWhiteSpace(upit)) return _knjige;
+
+        string tekst = upit.Trim().ToLower();
+
+        return _knjige.Where(k => k.Naziv.ToLower().Contains(tekst)
+                                || k.Isbn.ToLower().Contains(tekst)).ToList();
+    }
 }

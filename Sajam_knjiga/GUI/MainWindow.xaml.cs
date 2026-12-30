@@ -38,6 +38,8 @@ namespace GUI
         private readonly PosetilacController _posetilacController;
 
         private DispatcherTimer timer;
+        private string _upitAutori = "";
+        private string _upitKnjige = "";
 
         public MainWindow()
         {
@@ -79,11 +81,11 @@ namespace GUI
         public void Update()
         {
             Autori.Clear();
-            foreach (Autor autor in _autorController.GetAllAutori())
+            foreach (Autor autor in _autorController.Search(_upitAutori))
                 Autori.Add(new AutorDTO(autor));
 
             Knjige.Clear();
-            foreach (Knjiga knjiga in _knjigaController.GetAllKnjige())
+            foreach (Knjiga knjiga in _knjigaController.Search(_upitKnjige))
                 Knjige.Add(new KnjigaDTO(knjiga));
 
             Posetioci.Clear();
@@ -228,8 +230,15 @@ namespace GUI
             }
         }
 
+        // zapamti upit za aktivni tab i osvjezi tabelu
         private void Pretraga_Click(object sender, RoutedEventArgs e)
         {
+            if (Tabovi.SelectedIndex == 1)
+                _upitAutori = PretragaTextBox.Text;
+            else if (Tabovi.SelectedIndex == 2)
+                _upitKnjige = PretragaTextBox.Text;
+
+            Update();
         }
 
         private void AboutWindow(object sender, RoutedEventArgs e)

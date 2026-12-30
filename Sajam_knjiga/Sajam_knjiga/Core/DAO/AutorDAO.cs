@@ -92,4 +92,19 @@ public class AutorDAO
         _autorKnjigaDao.Save();
         _storage.Save(_autori);
     }
+
+    public List<Autor> SearchAutori(string upit)
+    {
+        if (string.IsNullOrWhiteSpace(upit)) return _autori;
+
+        string[] rijeci = upit.Split(',');
+        string prezime = rijeci[0].Trim().ToLower();
+
+        if (rijeci.Length == 1)
+            return _autori.Where(a => a.Prezime.ToLower().Contains(prezime)).ToList(); // a => radi isto kao Find, samo vraca sve koji odgovaraju, a ne prvog
+
+        string ime = rijeci[1].Trim().ToLower();
+        return _autori.Where(a => a.Prezime.ToLower().Contains(prezime)
+                           && a.Ime.ToLower().Contains(ime)).ToList();
+    }
 }
