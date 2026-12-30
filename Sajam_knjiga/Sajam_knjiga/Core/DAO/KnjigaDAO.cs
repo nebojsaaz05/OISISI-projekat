@@ -94,6 +94,8 @@ public class KnjigaDAO
         _storage.Save(_knjige);
     }
 
+    // Pretraga (8.19). Po uzoru na upite nad listom u VehiclesDAO
+    // Where, Split, Trim, ToLower i Contains: Microsoft dokumentacija
     public List<Knjiga> SearchKnjige(string upit)
     {
         if (string.IsNullOrWhiteSpace(upit)) return _knjige;
