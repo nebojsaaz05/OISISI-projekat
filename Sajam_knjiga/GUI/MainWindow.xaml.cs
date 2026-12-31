@@ -225,7 +225,7 @@ namespace GUI
                     Knjiga? knjiga = _knjigaController.GetKnjigaById(SelectedKnjiga.Id);
                     if (knjiga != null)
                     {
-                        UpdateKnjiga updateKnjiga = new UpdateKnjiga(_knjigaController, knjiga);
+                        UpdateKnjiga updateKnjiga = new UpdateKnjiga(_knjigaController, _autorController, knjiga);
                         updateKnjiga.Owner = this;
                         updateKnjiga.ShowDialog();
                     }

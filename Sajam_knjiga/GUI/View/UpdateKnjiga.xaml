@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="Izmena knjige" Height="650" Width="400"
+        Title="Izmena knjige" Height="700" Width="400"
         WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <ControlTemplate x:Key="ValidationTemplate">
@@ -21,6 +22,7 @@
             <ColumnDefinition Width="*"></ColumnDefinition>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
@@ -61,9 +63,17 @@
          Text="{Binding Path=Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"
          Validation.ErrorTemplate="{StaticResource ValidationTemplate}"
          Margin="0 0 0 60"></TextBox>
+        <Label Grid.Row="6" Grid.Column="0" Content="{ns:Loc Autor}"/>
+        <DockPanel Grid.Row="6" Grid.Column="1" VerticalAlignment="Top">
+            <Button x:Name="UkloniAutoraButton" DockPanel.Dock="Right" Width="25" Margin="4 0 0 0"
+                    Click="UkloniAutora_Click" ToolTip="{ns:Loc UkloniAutoraTip}">–</Button>
+            <Button x:Name="DodajAutoraButton" DockPanel.Dock="Right" Width="25" Margin="4 0 0 0"
+                    Click="DodajAutora_Click" ToolTip="{ns:Loc DodajAutoraTip}">+</Button>
+            <TextBox x:Name="AutorTextBox" IsReadOnly="True"/>
+        </DockPanel>
 
-        <Button Grid.Row="6" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Cancel_Click">Odustani</Button>
-        <Button Grid.Row="6" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Add_Click">Potvrdi</Button>
+        <Button Grid.Row="7" Grid.Column="0" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Cancel_Click">Odustani</Button>
+        <Button Grid.Row="7" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center" Click="Add_Click">Potvrdi</Button>
 
     </Grid>
 </Window>

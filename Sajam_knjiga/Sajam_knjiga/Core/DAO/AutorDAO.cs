@@ -154,4 +154,25 @@ public class AutorDAO
 
         return SearchAutori(upit).Where(a => autorIds.Contains(a.Id)).ToList();
     }
+
+    // 8.24 i 8.25 - autor knjige, po uzoru na VehiclesDAO
+    // FirstOrDefault: microsoft dok.
+    public Autor? GetAutorKnjige(int knjigaId)
+    {
+        AutorKnjiga? veza = _autorKnjigaDao.GetAllVeze().FirstOrDefault(v => v.KnjigaId == knjigaId);
+        if (veza == null) return null;
+        return GetAutorById(veza.AutorId);
+    }
+
+    public void DodajAutoraNaKnjigu(int autorId, int knjigaId)
+    {
+        _autorKnjigaDao.AddVeza(autorId, knjigaId);
+        AutorSubject.NotifyObservers();
+    }
+
+    public void UkloniAutoraSaKnjige(int autorId, int knjigaId)
+    {
+        _autorKnjigaDao.RemoveVeza(autorId, knjigaId);
+        AutorSubject.NotifyObservers();
+    }
 }
