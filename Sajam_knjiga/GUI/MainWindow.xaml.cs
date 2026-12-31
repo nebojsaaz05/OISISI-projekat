@@ -6,6 +6,7 @@ using Sajam_knjiga.Core.Model;
 using Sajam_knjiga.Core.Observer;
 using Sajam_knjiga.Core.Utils;      
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -40,6 +41,16 @@ namespace GUI
         private DispatcherTimer timer;
         private string _upitAutori = "";
         private string _upitKnjige = "";
+
+        private const int VelicinaStrane = 16;   // specifikacija 8.20: do 16 entiteta po stranici
+
+        private string _sortAutori = "";
+        private SortDirection _smjerAutori = SortDirection.Ascending;
+        private int _stranaAutori = 1;
+
+        private string _sortKnjige = "";
+        private SortDirection _smjerKnjige = SortDirection.Ascending;
+        private int _stranaKnjige = 1;
 
         public MainWindow()
         {
@@ -80,17 +91,60 @@ namespace GUI
 
         public void Update()
         {
+            int straneAutori = BrojStranica(_autorController.CountAutori(_upitAutori));
+            if (_stranaAutori > straneAutori) _stranaAutori = straneAutori;
+
             Autori.Clear();
-            foreach (Autor autor in _autorController.Search(_upitAutori))
+            foreach (Autor autor in _autorController.GetAutori(_upitAutori, _sortAutori, _smjerAutori, _stranaAutori, VelicinaStrane))
                 Autori.Add(new AutorDTO(autor));
+            StranaAutoriText.Text = $"Strana {_stranaAutori} / {straneAutori}";
+
+            int straneKnjige = BrojStranica(_knjigaController.CountKnjige(_upitKnjige));
+            if (_stranaKnjige > straneKnjige) _stranaKnjige = straneKnjige;
 
             Knjige.Clear();
-            foreach (Knjiga knjiga in _knjigaController.Search(_upitKnjige))
+            foreach (Knjiga knjiga in _knjigaController.GetKnjige(_upitKnjige, _sortKnjige, _smjerKnjige, _stranaKnjige, VelicinaStrane))
                 Knjige.Add(new KnjigaDTO(knjiga));
+            StranaKnjigeText.Text = $"Strana {_stranaKnjige} / {straneKnjige}";
 
             Posetioci.Clear();
             foreach(Posetilac posetioc in _posetilacController.GetAllPosetioci())
                 Posetioci.Add(new PosetilacDTO(posetioc));
+        }
+
+        private void PrethodnaAutori_Click(object sender, RoutedEventArgs e)
+        {
+            if (_stranaAutori > 1)
+            {
+                _stranaAutori--;
+                Update();
+            }
+        }
+        private void SledecaAutori_Click(object sender, RoutedEventArgs e)
+        {
+            if (_stranaAutori < BrojStranica(_autorController.CountAutori(_upitAutori)))
+            {
+                _stranaAutori++;
+                Update();
+            }
+        }
+
+        private void SledecaKnjige_Click(object sender, RoutedEventArgs e)
+        {
+            if (_stranaKnjige < BrojStranica(_knjigaController.CountKnjige(_upitKnjige)))
+            {
+                _stranaKnjige++;
+                Update();
+            }
+        }
+
+        private void PrethodnaKnjige_Click(object sender, RoutedEventArgs e)
+        {
+            if (_stranaKnjige > 1)
+            {
+                _stranaKnjige--;
+                Update();
+            }
         }
 
         private void Dodaj_Click(object sender, RoutedEventArgs e)
@@ -234,11 +288,70 @@ namespace GUI
         private void Pretraga_Click(object sender, RoutedEventArgs e)
         {
             if (Tabovi.SelectedIndex == 1)
+            {
                 _upitAutori = PretragaTextBox.Text;
+                _stranaAutori = 1;
+            }
             else if (Tabovi.SelectedIndex == 2)
+            {
                 _upitKnjige = PretragaTextBox.Text;
-
+                _stranaKnjige = 1;
+            }
             Update();
+        }
+
+        // Sortiranje klikom na zaglavlje kolone, microsoft dok: DataGrid.Sorting, DataGridColumn.SortMemberPath
+        private void AutoriGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;   // tabela ne sortira sama (samo vidljivu stranicu), nego sortiramo sve u DAO-u
+
+            string kriterijum = e.Column.SortMemberPath;   // ime svojstva iz binding kolone, npr. "Prezime"
+            if (_sortAutori == kriterijum)
+                _smjerAutori = _smjerAutori == SortDirection.Ascending ? SortDirection.Descending : SortDirection.Ascending;
+            else
+            {
+                _sortAutori = kriterijum;
+                _smjerAutori = SortDirection.Ascending;
+            }
+
+            _stranaAutori = 1;
+            Update();
+
+            // strelica u zaglavlju: samo na koloni po kojoj se sortira
+            foreach (DataGridColumn kolona in ((DataGrid)sender).Columns)
+                kolona.SortDirection = null;
+            e.Column.SortDirection = _smjerAutori == SortDirection.Ascending
+                ? ListSortDirection.Ascending
+                : ListSortDirection.Descending;
+        }
+
+        private void KnjigeGrid_Sorting(object sender, DataGridSortingEventArgs e)
+        {
+            e.Handled = true;   // tabela ne sortira sama (samo vidljivu stranicu), nego sortiramo sve u DAO-u
+
+            string kriterijum = e.Column.SortMemberPath;   // ime svojstva iz Binding-a kolone, npr. "Prezime"
+            if (_sortAutori == kriterijum)
+                _smjerKnjige = _smjerKnjige == SortDirection.Ascending ? SortDirection.Descending : SortDirection.Ascending;
+            else
+            {
+                _sortKnjige = kriterijum;
+                _smjerKnjige = SortDirection.Ascending;
+            }
+
+            _stranaKnjige = 1;
+            Update();
+
+            // strelica u zaglavlju: samo na koloni po kojoj se sortira
+            foreach (DataGridColumn kolona in ((DataGrid)sender).Columns)
+                kolona.SortDirection = null;
+            e.Column.SortDirection = _smjerKnjige == SortDirection.Ascending
+                ? ListSortDirection.Ascending
+                : ListSortDirection.Descending;
+        }
+
+        private int BrojStranica(int ukupno)
+        {
+            return Math.Max(1, (ukupno + VelicinaStrane - 1) / VelicinaStrane);  
         }
 
         private void AboutWindow(object sender, RoutedEventArgs e)

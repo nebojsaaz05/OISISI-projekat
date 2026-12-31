@@ -61,5 +61,15 @@ namespace Sajam_knjiga.Core.Controller
         {
             return _autorDao.SearchAutori(upit);
         }
+
+        public List<Autor> GetAutori(string upit, string sortCriteria, SortDirection sortDirection, int page, int pageSize)
+        {
+            return _autorDao.GetAutori(upit, sortCriteria, sortDirection, page, pageSize);
+        }
+
+        public int CountAutori(string upit)
+        {
+            return _autorDao.CountAutori(upit);
+        }
     }
 }

@@ -103,4 +103,42 @@ public class KnjigaDAO
         return _knjige.Where(k => k.Naziv.ToLower().Contains(tekst)
                                 || k.Isbn.ToLower().Contains(tekst)).ToList();
     }
+
+    // Sortiranje i paginacija (8.20), po uzoru na GetAllVehicles iz VehiclesDAO (vjezbe 1-3).
+    // Razlika: krece od rezultata pretrage, da pretraga, sortiranje i paginacija rade zajedno.
+    public List<Knjiga> GetKnjige(string upit, string sortCriteria, SortDirection sortDirection, int page, int pageSize)
+    {
+        IEnumerable<Knjiga> knjige = SearchKnjige(upit);
+
+        switch (sortCriteria)
+        {
+            case "Isbn":
+                knjige = knjige.OrderBy(x => x.Isbn);
+                break;
+            case "Naziv":
+                knjige = knjige.OrderBy(x => x.Naziv);
+                break;
+            case "Cena":
+                knjige = knjige.OrderBy(x => x.Cena);
+                break;
+            case "GodinaIzdanja":
+                knjige = knjige.OrderBy(x => x.GodinaIzdanja);
+                break;
+            case "Zanr":
+                knjige = knjige.OrderBy(x => x.Zanr);
+                break;
+        }
+
+        if (sortDirection == SortDirection.Descending)
+            knjige = knjige.Reverse();
+
+        knjige = knjige.Skip((page - 1) * pageSize).Take(pageSize);
+
+        return knjige.ToList();
+    }
+
+    public int CountKnjige(string upit)
+    {
+        return SearchKnjige(upit).Count;
+    }
 }
