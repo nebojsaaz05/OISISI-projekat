@@ -224,6 +224,29 @@ namespace GUI
             }
         }
 
+        // #posetilac_autori (8.28)
+        private void AutoriPosetioca_Click(object sender, RoutedEventArgs e)
+        {
+            if (Tabovi.SelectedIndex != 0)
+            {
+                MessageBox.Show("Izaberite tab Posetioci i označite posetioca.");
+                return;
+            }
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca čije autore sa liste želja želite da vidite!");
+                return;
+            }
+
+            Posetilac? posetilac = _posetilacController.GetPosetilacById(SelectedPosetilac.Id);
+            if (posetilac != null)
+            {
+                AutoriPosetioca autoriPosetioca = new AutoriPosetioca(_autorController, posetilac);
+                autoriPosetioca.Owner = this;      // microsoft dok.
+                autoriPosetioca.ShowDialog();      // microsoft dok. 
+            }
+        }
+
         private void Obrisi_Click(object sender, RoutedEventArgs e)
         {
             if (Tabovi.SelectedIndex == 0)
@@ -404,6 +427,10 @@ namespace GUI
             else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.S))
             {
                 Save(sender, e);
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.L))
+            {
+                AutoriPosetioca_Click(sender, e);
             }
         }
 
