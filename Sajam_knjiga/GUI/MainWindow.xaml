@@ -99,6 +99,12 @@
                     <AccessText>_Obriši</AccessText>
                 </StackPanel>
             </Button>
+            <Button Click="AutoriPosetioca_Click" ToolTip="Autori sa liste želja izabranog posetioca (Ctrl+L)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" Margin="0 0 5 0" VerticalAlignment="Center"/>
+                    <AccessText>Autori sa _liste želja</AccessText>
+                </StackPanel>
+            </Button>
             <Separator/>
             <TextBox x:Name="PretragaTextBox" Width="200" ToolTip="Unesite kriterijum pretrage"/>
             <Button Click="Pretraga_Click" ToolTip="Pretraži (Ctrl+F)">

@@ -11,11 +11,14 @@ namespace Sajam_knjiga.Core.Controller
     {
         private readonly AutorDAO _autorDao;
         private readonly AdresaDAO _adresaDao;
+        private readonly PosetilacKnjigaDAO _listaZeljaDao;
 
-        public AutorController(AutorDAO autorDao, AdresaDAO adresaDao)
+
+        public AutorController(AutorDAO autorDao, AdresaDAO adresaDao, PosetilacKnjigaDAO listaZeljaDao)
         {
             _autorDao = autorDao;
             _adresaDao = adresaDao;
+            _listaZeljaDao = listaZeljaDao;
         }
 
         public List<Autor> GetAllAutori()
@@ -70,6 +73,17 @@ namespace Sajam_knjiga.Core.Controller
         public int CountAutori(string upit)
         {
             return _autorDao.CountAutori(upit);
+        }
+
+        // autori cije knjige posetilac ima na listi zelja
+        public List<Autor> GetAutoriSaListeZelja(int posetilacId, string upit)
+        {
+            List<int> knjigaIds = _listaZeljaDao.GetAllVeze()
+                .Where(v => v.PosetilacId == posetilacId)
+                .Select(v => v.KnjigaId)
+                .ToList();
+
+            return _autorDao.GetAutoriZaKnjige(knjigaIds, upit);
         }
     }
 }
