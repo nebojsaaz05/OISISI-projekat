@@ -141,4 +141,17 @@ public class AutorDAO
     {
         return SearchAutori(upit).Count;
     }
+
+    // autori koji su napisali bar jednu od zadatih knjiga uz pretragu po istim pravilima
+    // Where, Select, Distinct i Contains: Microsoft dok.
+    public List<Autor> GetAutoriZaKnjige(List<int> knjigaIds, string upit)
+    {
+        List<int> autorIds = _autorKnjigaDao.GetAllVeze()
+            .Where(v => knjigaIds.Contains(v.KnjigaId))
+            .Select(v => v.AutorId)
+            .Distinct()
+            .ToList();
+
+        return SearchAutori(upit).Where(a => autorIds.Contains(a.Id)).ToList();
+    }
 }

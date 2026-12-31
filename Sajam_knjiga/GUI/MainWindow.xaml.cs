@@ -69,7 +69,7 @@ namespace GUI
             _knjigaDao = new KnjigaDAO(_autorKnjigaDao, _listaZeljaDao, _kupovineDao);
             Povezivanje.PoveziAutore(_autorDao, _adresaDao, _knjigaDao, _autorKnjigaDao);
 
-            _autorController = new AutorController(_autorDao, _adresaDao);
+            _autorController = new AutorController(_autorDao, _adresaDao, _listaZeljaDao);
             _autorController.Subscribe(this);
 
             _knjigaController = new KnjigaController(_knjigaDao);
