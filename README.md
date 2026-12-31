@@ -23,3 +23,8 @@ Student 2 - Mila Damjanovic
 - #prikaz_autora, #prikaz_knjiga
 - #dodavanje_autora, #izmena_autora (modalni dijalozi, DatePicker, validacija)
 - #brisanje_autora, #brisanje_knjige (potvrda Da/Ne, brisanje veza sa autorima, listama zelja i kupovinama)
+- - #pretraga_autora, #pretraga_knjiga (autor: prezime ili "prezime, ime"; knjiga: dio naziva ili ISBN; bez obzira na velika/mala slova)
+- #sortiranje_autora, #sortiranje_knjiga (klik na zaglavlje kolone, rastuce/opadajuce) + paginacija 16 po stranici, zajedno sa pretragom
+- #posetilac_autori (prozor AutoriPosetioca: autori sa liste zelja izabranog posetioca, bez duplikata, sa pretragom, Ctrl+L)
+- #dodavanje_autora_na_knjigu, #uklanjanje_autora_sa_knjige (polje Autor i dugmad +/- u Izmeni knjigu, dijalog OdaberiAutora, potvrda Da/Ne)
+- #lokalizacija (zajednicko): Resources.resx / Resources.en-US.resx, TranslationSource, meni Jezik (Ctrl+R srpski, Ctrl+G engleski); prevedeni svi tekstovi u mojim prozorima, porukama i validaciji
