@@ -9,7 +9,8 @@
         mc:Ignorable="d"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen"
-        KeyDown="Window_KeyDown">
+        KeyDown="Window_KeyDown"
+        xmlns:ns="clr-namespace:GUI.Localization">
     <Window.Resources>
         <conv:StatusPosetiocaConverter x:Key="StatusConverter"/>
     </Window.Resources>
@@ -73,6 +74,10 @@
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" Margin="0 0 5 0" VerticalAlignment="Center"/>
                     </MenuItem.Icon>
                 </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Jezik">
+                <MenuItem Header="Srpski" Click="Srpski_Click" InputGestureText="Ctrl + R"/>
+                <MenuItem Header="English" Click="Engleski_Click" InputGestureText="Ctrl + G"/>
             </MenuItem>
         </Menu>
 
@@ -148,7 +153,7 @@
 
         <!-- centralni dio sa tabovima -->
         <TabControl x:Name="Tabovi">
-            <TabItem Header="Posetioci">
+            <TabItem Header="{ns:Loc Posetioci}">
                 <!-- #prikaz_posetilaca extra nena -->
                 <DataGrid ItemsSource="{Binding Posetioci}"
                           SelectedItem="{Binding SelectedPosetilac}"
@@ -165,7 +170,7 @@
                 </DataGrid>
                           
             </TabItem>
-            <TabItem Header="Autori">
+            <TabItem Header="{ns:Loc Autori}">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 6">
                         <Button Click="PrethodnaAutori_Click" ToolTip="Prethodna stranica" Padding="10 2">&lt;</Button>
@@ -188,7 +193,7 @@
                     </DataGrid>
                 </DockPanel>
             </TabItem>
-            <TabItem Header="Knjige">
+            <TabItem Header="{ns:Loc Knjige}">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 6">
                         <Button Click="PrethodnaKnjige_Click" ToolTip="Prethodna stranica" Padding="10 2">&lt;</Button>

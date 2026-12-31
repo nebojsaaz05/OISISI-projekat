@@ -52,9 +52,17 @@ namespace GUI
         private SortDirection _smjerKnjige = SortDirection.Ascending;
         private int _stranaKnjige = 1;
 
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         public MainWindow()
         {
             InitializeComponent();
+
+            app = (App)Application.Current;
+            app.ChangeLanguage(SRB);   // aplikacija krece na srpskom
+
             // prozor zauzima 3/4 sirine i visine ekrana (specifikacija 8.5), Microsoft dokumentacija: SystemParameters
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
@@ -432,6 +440,14 @@ namespace GUI
             {
                 AutoriPosetioca_Click(sender, e);
             }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.R))
+            {
+                Srpski_Click(sender, e);
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.G))
+            {
+                Engleski_Click(sender, e);
+            }
         }
 
         private void AzurirajVreme()
@@ -449,6 +465,16 @@ namespace GUI
         {
             timer.Stop();
             base.OnClosed(e);
+        }
+
+        private void Srpski_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(SRB);
+        }
+
+        private void Engleski_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(ENG);
         }
 
     }
