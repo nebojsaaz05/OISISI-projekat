@@ -126,4 +126,115 @@
   <data name="Posetioci" xml:space="preserve">
     <value>Posetioci</value>
   </data>
+	<data name="Dodaj" xml:space="preserve">
+    <value>_Dodaj</value>
+  </data>
+	<data name="Izmijeni" xml:space="preserve">
+    <value>_Izmijeni</value>
+  </data>
+	<data name="Obrisi" xml:space="preserve">
+    <value>_Obriši</value>
+  </data>
+	<data name="AutoriListeZelja" xml:space="preserve">
+    <value>Autori sa _liste želja</value>
+  </data>
+	<data name="Pretrazi" xml:space="preserve">
+    <value>_Pretraži</value>
+  </data>
+	<data name="DodajTip" xml:space="preserve">
+    <value>Dodaj (Ctrl+N)</value>
+  </data>
+	<data name="IzmijeniTip" xml:space="preserve">
+    <value>Izmijeni (Ctrl+E)</value>
+  </data>
+	<data name="ObrisiTip" xml:space="preserve">
+    <value>Obriši (Ctrl+B)</value>
+  </data>
+	<data name="AutoriListeZeljaTip" xml:space="preserve">
+    <value>Autori sa liste želja izabranog posetioca (Ctrl+L)</value>
+  </data>
+	<data name="PretragaUnosTip" xml:space="preserve">
+    <value>Unesite kriterijum pretrage</value>
+  </data>
+	<data name="PretraziTip" xml:space="preserve">
+    <value>Pretraži (Ctrl+F)</value>
+  </data>
+	<data name="PrethodnaStrana" xml:space="preserve">
+    <value>Prethodna stranica</value>
+  </data>
+	<data name="SljedecaStrana" xml:space="preserve">
+    <value>Sljedeća stranica</value>
+  </data>
+	<data name="Ime" xml:space="preserve">
+    <value>Ime</value>
+  </data>
+	<data name="Prezime" xml:space="preserve">
+    <value>Prezime</value>
+  </data>
+	<data name="BrojLicneKarte" xml:space="preserve">
+    <value>Broj lične karte</value>
+  </data>
+	<data name="DatumRodjenja" xml:space="preserve">
+    <value>Datum rođenja</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+	<data name="Isbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+	<data name="Naziv" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+	<data name="Cena" xml:space="preserve">
+    <value>Cena</value>
+  </data>
+	<data name="GodinaIzdanja" xml:space="preserve">
+    <value>Godina izdanja</value>
+  </data>
+	<data name="Zanr" xml:space="preserve">
+    <value>Žanr</value>
+  </data>
+	<data name="Telefon" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+	<data name="GodineIskustva" xml:space="preserve">
+    <value>Godine iskustva</value>
+  </data>
+	<data name="Ulica" xml:space="preserve">
+    <value>Ulica</value>
+  </data>
+	<data name="Broj" xml:space="preserve">
+    <value>Broj</value>
+  </data>
+	<data name="Grad" xml:space="preserve">
+    <value>Grad</value>
+  </data>
+	<data name="Drzava" xml:space="preserve">
+    <value>Država</value>
+  </data>
+	<data name="Odustani" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+	<data name="Potvrdi" xml:space="preserve">
+    <value>Potvrdi</value>
+  </data>
+	<data name="DodavanjeAutora" xml:space="preserve">
+    <value>Dodavanje autora</value>
+  </data>
+	<data name="IzmenaAutora" xml:space="preserve">
+    <value>Izmena autora</value>
+  </data>
+	<data name="AutoriSaListeZelja" xml:space="preserve">
+    <value>Autori sa liste želja</value>
+  </data>
+	<data name="PretragaAutoraTip" xml:space="preserve">
+    <value>Prezime, ili: prezime, ime</value>
+  </data>
+	<data name="Zatvori" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+	<data name="Jezik" xml:space="preserve">
+    <value>_Jezik</value>
+  </data>
 </root>
