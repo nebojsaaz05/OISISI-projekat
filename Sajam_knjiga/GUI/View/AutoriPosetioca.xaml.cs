@@ -1,4 +1,5 @@
 ﻿using GUI.DTO;
+using GUI.Localization;
 using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.Model;
 using System.Collections.ObjectModel;
@@ -21,7 +22,7 @@ namespace GUI.View
             this.autorController = autorController;
             posetilacId = posetilac.Id;
 
-            NaslovText.Text = $"Posetilac: {posetilac.Ime} {posetilac.Prezime}";
+            NaslovText.Text = string.Format(TranslationSource.Instance["PosetilacNaslov"], posetilac.Ime, posetilac.Prezime);
             Prikazi("");   // na pocetku svi autori sa liste zelja
         }
 

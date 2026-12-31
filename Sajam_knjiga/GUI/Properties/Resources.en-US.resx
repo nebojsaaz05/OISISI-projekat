@@ -1,0 +1,318 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Autori" xml:space="preserve">
+    <value>Authors</value>
+  </data>
+  <data name="Knjige" xml:space="preserve">
+    <value>Books</value>
+  </data>
+  <data name="Posetioci" xml:space="preserve">
+    <value>Visitors</value>
+  </data>
+	<data name="Dodaj" xml:space="preserve">
+    <value>_Add</value>
+  </data>
+	<data name="Izmijeni" xml:space="preserve">
+    <value>_Update</value>
+  </data>
+	<data name="Obrisi" xml:space="preserve">
+    <value>_Delete</value>
+  </data>
+	<data name="AutoriListeZelja" xml:space="preserve">
+    <value>Authors from _wish list</value>
+  </data>
+	<data name="Pretrazi" xml:space="preserve">
+    <value>_Search</value>
+  </data>
+	<data name="DodajTip" xml:space="preserve">
+    <value>Add (Ctrl+N)</value>
+  </data>
+	<data name="IzmijeniTip" xml:space="preserve">
+    <value>Update (Ctrl+E)</value>
+  </data>
+	<data name="ObrisiTip" xml:space="preserve">
+    <value>Delete (Ctrl+B)</value>
+  </data>
+	<data name="AutoriListeZeljaTip" xml:space="preserve">
+    <value>Authors from the selected visitor's wish list (Ctrl+L)</value>
+  </data>
+	<data name="PretragaUnosTip" xml:space="preserve">
+    <value>Enter search criteria</value>
+  </data>
+	<data name="PretraziTip" xml:space="preserve">
+    <value>Search (Ctrl+F)</value>
+  </data>
+	<data name="PrethodnaStrana" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+	<data name="SljedecaStrana" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+	<data name="Ime" xml:space="preserve">
+    <value>First name</value>
+  </data>
+	<data name="Prezime" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+	<data name="BrojLicneKarte" xml:space="preserve">
+    <value>ID card number</value>
+  </data>
+	<data name="DatumRodjenja" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+	<data name="Email" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+	<data name="Isbn" xml:space="preserve">
+    <value>ISBN</value>
+  </data>
+	<data name="Naziv" xml:space="preserve">
+    <value>Title</value>
+  </data>
+	<data name="Cena" xml:space="preserve">
+    <value>Price</value>
+  </data>
+	<data name="GodinaIzdanja" xml:space="preserve">
+    <value>Year of publication</value>
+  </data>
+	<data name="Zanr" xml:space="preserve">
+    <value>Genre</value>
+  </data>
+	<data name="Telefon" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+	<data name="GodineIskustva" xml:space="preserve">
+    <value>Years of experience</value>
+  </data>
+	<data name="Ulica" xml:space="preserve">
+    <value>Street</value>
+  </data>
+	<data name="Broj" xml:space="preserve">
+    <value>Number</value>
+  </data>
+	<data name="Grad" xml:space="preserve">
+    <value>City</value>
+  </data>
+	<data name="Drzava" xml:space="preserve">
+    <value>Country</value>
+  </data>
+	<data name="Odustani" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+	<data name="Potvrdi" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+	<data name="DodavanjeAutora" xml:space="preserve">
+    <value>Add author</value>
+  </data>
+	<data name="IzmenaAutora" xml:space="preserve">
+    <value>Edit author</value>
+  </data>
+	<data name="AutoriSaListeZelja" xml:space="preserve">
+    <value>Authors from wish list</value>
+  </data>
+	<data name="PretragaAutoraTip" xml:space="preserve">
+    <value>Last name, or: last name, first name</value>
+  </data>
+	<data name="Zatvori" xml:space="preserve">
+    <value>Close</value>
+  </data>
+	<data name="Jezik" xml:space="preserve">
+    <value>_Language</value>
+  </data>
+	<data name="Strana" xml:space="preserve">
+    <value>Page {0} / {1}</value>
+  </data>
+	<data name="PosetilacNaslov" xml:space="preserve">
+    <value>Visitor: {0} {1}</value>
+  </data>
+	<data name="IzaberiAutoraIzmena" xml:space="preserve">
+    <value>Select the author you want to edit!</value>
+  </data>
+	<data name="IzaberiKnjiguIzmena" xml:space="preserve">
+    <value>Select the book you want to edit!</value>
+  </data>
+	<data name="IzaberiAutoraBrisanje" xml:space="preserve">
+    <value>Select the author you want to delete!</value>
+  </data>
+	<data name="IzaberiKnjiguBrisanje" xml:space="preserve">
+    <value>Select the book you want to delete!</value>
+  </data>
+	<data name="PotvrdaBrisanjaAutora" xml:space="preserve">
+    <value>Are you sure you want to delete the author?</value>
+  </data>
+	<data name="PotvrdaBrisanjaKnjige" xml:space="preserve">
+    <value>Are you sure you want to delete the book?</value>
+  </data>
+	<data name="BrisanjeAutora" xml:space="preserve">
+    <value>Delete author</value>
+  </data>
+	<data name="BrisanjeKnjige" xml:space="preserve">
+    <value>Delete book</value>
+  </data>
+	<data name="IzaberiTabPosetioci" xml:space="preserve">
+    <value>Open the Visitors tab and select a visitor.</value>
+  </data>
+	<data name="IzaberiPosetiocaListaZelja" xml:space="preserve">
+    <value>Select the visitor whose wish list authors you want to see!</value>
+  </data>
+	<data name="AutorNijeDodat" xml:space="preserve">
+    <value>The author cannot be added. Not all fields are filled in correctly.</value>
+  </data>
+	<data name="AutorNijeIzmijenjen" xml:space="preserve">
+    <value>The author cannot be edited. Not all fields are filled in correctly.</value>
+  </data>
+	<data name="ImeObavezno" xml:space="preserve">
+    <value>First name is required</value>
+  </data>
+	<data name="PrezimeObavezno" xml:space="preserve">
+    <value>Last name is required</value>
+  </data>
+	<data name="TelefonObavezan" xml:space="preserve">
+    <value>Phone is required</value>
+  </data>
+	<data name="BrojLicneKarteObavezan" xml:space="preserve">
+    <value>ID card number is required</value>
+  </data>
+	<data name="UlicaObavezna" xml:space="preserve">
+    <value>Street is required</value>
+  </data>
+	<data name="BrojObavezan" xml:space="preserve">
+    <value>Number is required</value>
+  </data>
+	<data name="GradObavezan" xml:space="preserve">
+    <value>City is required</value>
+  </data>
+	<data name="DrzavaObavezna" xml:space="preserve">
+    <value>Country is required</value>
+  </data>
+	<data name="EmailObavezan" xml:space="preserve">
+    <value>E-mail is required</value>
+  </data>
+	<data name="EmailFormat" xml:space="preserve">
+    <value>E-mail is not in a valid format</value>
+  </data>
+	<data name="GodineNegativne" xml:space="preserve">
+    <value>Years of experience cannot be negative</value>
+  </data>
+	<data name="DatumBuducnost" xml:space="preserve">
+    <value>Date of birth cannot be in the future</value>
+  </data>
+</root>

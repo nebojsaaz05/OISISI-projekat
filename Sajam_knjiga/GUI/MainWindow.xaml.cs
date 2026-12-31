@@ -1,4 +1,5 @@
 ﻿using GUI.DTO;
+using GUI.Localization;
 using GUI.View;
 using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.DAO;      
@@ -52,9 +53,17 @@ namespace GUI
         private SortDirection _smjerKnjige = SortDirection.Ascending;
         private int _stranaKnjige = 1;
 
+        private App app;
+        private const string SRB = "sr-RS";
+        private const string ENG = "en-US";
+
         public MainWindow()
         {
             InitializeComponent();
+
+            app = (App)Application.Current;
+            app.ChangeLanguage(SRB);   // aplikacija krece na srpskom
+
             // prozor zauzima 3/4 sirine i visine ekrana (specifikacija 8.5), Microsoft dokumentacija: SystemParameters
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
@@ -97,7 +106,7 @@ namespace GUI
             Autori.Clear();
             foreach (Autor autor in _autorController.GetAutori(_upitAutori, _sortAutori, _smjerAutori, _stranaAutori, VelicinaStrane))
                 Autori.Add(new AutorDTO(autor));
-            StranaAutoriText.Text = $"Strana {_stranaAutori} / {straneAutori}";
+            StranaAutoriText.Text = string.Format(TranslationSource.Instance["Strana"], _stranaAutori, straneAutori);
 
             int straneKnjige = BrojStranica(_knjigaController.CountKnjige(_upitKnjige));
             if (_stranaKnjige > straneKnjige) _stranaKnjige = straneKnjige;
@@ -105,7 +114,7 @@ namespace GUI
             Knjige.Clear();
             foreach (Knjiga knjiga in _knjigaController.GetKnjige(_upitKnjige, _sortKnjige, _smjerKnjige, _stranaKnjige, VelicinaStrane))
                 Knjige.Add(new KnjigaDTO(knjiga));
-            StranaKnjigeText.Text = $"Strana {_stranaKnjige} / {straneKnjige}";
+            StranaKnjigeText.Text = string.Format(TranslationSource.Instance["Strana"], _stranaKnjige, straneKnjige);
 
             Posetioci.Clear();
             foreach(Posetilac posetioc in _posetilacController.GetAllPosetioci())
@@ -192,7 +201,7 @@ namespace GUI
             {
                 if (SelectedAutor == null)
                 {
-                    MessageBox.Show("Izaberite autora kog želite da izmijenite!");
+                    MessageBox.Show(TranslationSource.Instance["IzaberiAutoraIzmena"]);
                 }
                 else
                 {
@@ -209,7 +218,7 @@ namespace GUI
             {
                 if (SelectedKnjiga == null)
                 {
-                    MessageBox.Show("Izaberite knjigu koju želite da izmijenite!");
+                    MessageBox.Show(TranslationSource.Instance["IzaberiKnjiguIzmena"]);
                 }
                 else
                 {
@@ -229,12 +238,12 @@ namespace GUI
         {
             if (Tabovi.SelectedIndex != 0)
             {
-                MessageBox.Show("Izaberite tab Posetioci i označite posetioca.");
+                MessageBox.Show(TranslationSource.Instance["IzaberiTabPosetioci"]);
                 return;
             }
             if (SelectedPosetilac == null)
             {
-                MessageBox.Show("Izaberite posetioca čije autore sa liste želja želite da vidite!");
+                MessageBox.Show(TranslationSource.Instance["IzaberiPosetiocaListaZelja"]);
                 return;
             }
 
@@ -271,14 +280,14 @@ namespace GUI
             {
                 if (SelectedAutor == null)
                 {
-                    MessageBox.Show("Izaberite autora kog želite da obrišete!");
+                    MessageBox.Show(TranslationSource.Instance["IzaberiAutoraBrisanje"]);
                 }
                 else
                 {
                     // Dijalog potvrde po uzoru na vjezbe 8 (Dijalozi)
                     MessageBoxResult result = MessageBox.Show(
-                        "Da li ste sigurni da želite da obrišete autora?",
-                        "Brisanje autora",
+                        TranslationSource.Instance["PotvrdaBrisanjaAutora"],
+                        TranslationSource.Instance["BrisanjeAutora"],
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning);
 
@@ -290,14 +299,14 @@ namespace GUI
             {
                 if (SelectedKnjiga == null)
                 {
-                    MessageBox.Show("Izaberite knjigu koju želite da obrišete!");
+                    MessageBox.Show(TranslationSource.Instance["IzaberiKnjiguBrisanje"]);
                 }
                 else
                 {
                     // Dijalog potvrde po uzoru na vjezbe 8 (Dijalozi)
                     MessageBoxResult result = MessageBox.Show(
-                        "Da li ste sigurni da želite da obrišete knjigu?",
-                        "Brisanje knjige",
+                        TranslationSource.Instance["PotvrdaBrisanjaKnjige"],
+                        TranslationSource.Instance["BrisanjeKnjige"],
                         MessageBoxButton.YesNo,
                         MessageBoxImage.Warning);
 
@@ -389,7 +398,7 @@ namespace GUI
             _autorController.Save();
             _knjigaController.Save();
             _posetilacController.Save();
-            MessageBox.Show("Svi podaci su sacuvani, YUPII");
+            MessageBox.Show("Svi podaci su sacuvani.");
         }
 
         private void Close_Click(object sender, RoutedEventArgs e)
@@ -432,6 +441,14 @@ namespace GUI
             {
                 AutoriPosetioca_Click(sender, e);
             }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.R))
+            {
+                Srpski_Click(sender, e);
+            }
+            else if (Keyboard.IsKeyDown(Key.LeftCtrl) && Keyboard.IsKeyDown(Key.G))
+            {
+                Engleski_Click(sender, e);
+            }
         }
 
         private void AzurirajVreme()
@@ -449,6 +466,18 @@ namespace GUI
         {
             timer.Stop();
             base.OnClosed(e);
+        }
+
+        private void Srpski_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(SRB);
+            Update();
+        }
+
+        private void Engleski_Click(object sender, RoutedEventArgs e)
+        {
+            app.ChangeLanguage(ENG);
+            Update();
         }
 
     }

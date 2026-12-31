@@ -9,7 +9,8 @@
         mc:Ignorable="d"
         Title="Sajam knjiga"
         WindowStartupLocation="CenterScreen"
-        KeyDown="Window_KeyDown">
+        KeyDown="Window_KeyDown"
+        xmlns:ns="clr-namespace:GUI.Localization">
     <Window.Resources>
         <conv:StatusPosetiocaConverter x:Key="StatusConverter"/>
     </Window.Resources>
@@ -74,44 +75,49 @@
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
+            <!-- lokalizacija ({ns:Loc ...}, meni za jezik): po uzoru na LocalizationExample (vjezbe 8) -->
+            <MenuItem Header="{ns:Loc Jezik}">
+                <MenuItem Header="Srpski" Click="Srpski_Click" InputGestureText="Ctrl + R"/>
+                <MenuItem Header="English" Click="Engleski_Click" InputGestureText="Ctrl + G"/>
+            </MenuItem>
         </Menu>
 
         <!-- #toolbar - po uzoru na ObservableCollectionExample (vjezbe 6), mnemonici po uzoru na vjezbe 8 -->
         <ToolBar DockPanel.Dock="Top">
-            <Button Click="Dodaj_Click" ToolTip="Dodaj (Ctrl+N)">
+            <Button Click="Dodaj_Click" ToolTip="{ns:Loc DodajTip}">
                 <StackPanel Orientation="Horizontal">
                     <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                    <AccessText>_Dodaj</AccessText>
+                    <AccessText Text="{ns:Loc Dodaj}"/>
                 </StackPanel>
             </Button>
-            <Button Click="Izmeni_Click" ToolTip="Izmijeni (Ctrl+E)">
+            <Button Click="Izmeni_Click" ToolTip="{ns:Loc IzmijeniTip}">
                 <StackPanel Orientation="Horizontal">
                     <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                    <AccessText>_Izmijeni</AccessText>
+                    <AccessText Text="{ns:Loc Izmijeni}"/>
                 </StackPanel>
             </Button>
-            <Button Click="Obrisi_Click" ToolTip="Obriši (Ctrl+B)">
+            <Button Click="Obrisi_Click" ToolTip="{ns:Loc ObrisiTip}">
                 <StackPanel Orientation="Horizontal">
                     <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                    <AccessText>_Obriši</AccessText>
+                    <AccessText Text="{ns:Loc Obrisi}"/>
                 </StackPanel>
             </Button>
-            <Button Click="AutoriPosetioca_Click" ToolTip="Autori sa liste želja izabranog posetioca (Ctrl+L)">
+            <Button Click="AutoriPosetioca_Click" ToolTip="{ns:Loc AutoriListeZeljaTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                    <AccessText>Autori sa _liste želja</AccessText>
+                    <AccessText Text="{ns:Loc AutoriListeZelja}"/>
                 </StackPanel>
             </Button>
             <Separator/>
-            <TextBox x:Name="PretragaTextBox" Width="200" ToolTip="Unesite kriterijum pretrage"/>
-            <Button Click="Pretraga_Click" ToolTip="Pretraži (Ctrl+F)">
+            <TextBox x:Name="PretragaTextBox" Width="200" ToolTip="{ns:Loc PretragaUnosTip}"/>
+            <Button Click="Pretraga_Click" ToolTip="{ns:Loc PretraziTip}">
                 <StackPanel Orientation="Horizontal">
                     <!-- ikonica: Segoe MDL2 Assets, Microsoft dokumentacija -->
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Margin="0 0 5 0" VerticalAlignment="Center"/>
-                    <AccessText>_Pretraži</AccessText>
+                    <AccessText Text="{ns:Loc Pretrazi}"/>
                 </StackPanel>
             </Button>
         </ToolBar>
@@ -148,7 +154,7 @@
 
         <!-- centralni dio sa tabovima -->
         <TabControl x:Name="Tabovi">
-            <TabItem Header="Posetioci">
+            <TabItem Header="{ns:Loc Posetioci}">
                 <!-- #prikaz_posetilaca extra nena -->
                 <DataGrid ItemsSource="{Binding Posetioci}"
                           SelectedItem="{Binding SelectedPosetilac}"
@@ -165,12 +171,12 @@
                 </DataGrid>
                           
             </TabItem>
-            <TabItem Header="Autori">
+            <TabItem Header="{ns:Loc Autori}">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 6">
-                        <Button Click="PrethodnaAutori_Click" ToolTip="Prethodna stranica" Padding="10 2">&lt;</Button>
+                        <Button Click="PrethodnaAutori_Click" ToolTip="{ns:Loc PrethodnaStrana}" Padding="10 2">&lt;</Button>
                         <TextBlock x:Name="StranaAutoriText" Margin="12 0" VerticalAlignment="Center"/>
-                        <Button Click="SledecaAutori_Click" ToolTip="Sljedeća stranica" Padding="10 2">&gt;</Button>
+                        <Button Click="SledecaAutori_Click" ToolTip="{ns:Loc SljedecaStrana}" Padding="10 2">&gt;</Button>
                     </StackPanel>
                     <DataGrid ItemsSource="{Binding Autori}"
                               SelectedItem="{Binding SelectedAutor}"
@@ -179,21 +185,21 @@
                               IsReadOnly="True"
                               Sorting="AutoriGrid_Sorting">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*" CanUserSort="False"/>
-                            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*" CanUserSort="False"/>
-                            <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*"/>
+                            <DataGridTextColumn Header="{ns:Loc Ime}" Binding="{Binding Ime}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Prezime}" Binding="{Binding Prezime}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc BrojLicneKarte}" Binding="{Binding BrojLicneKarte}" Width="*" CanUserSort="False"/>
+                            <DataGridTextColumn Header="{ns:Loc DatumRodjenja}" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*" CanUserSort="False"/>
+                            <DataGridTextColumn Header="{ns:Loc Email}" Binding="{Binding Email}" Width="2*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
             </TabItem>
-            <TabItem Header="Knjige">
+            <TabItem Header="{ns:Loc Knjige}">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0 6">
-                        <Button Click="PrethodnaKnjige_Click" ToolTip="Prethodna stranica" Padding="10 2">&lt;</Button>
+                        <Button Click="PrethodnaKnjige_Click" ToolTip="{ns:Loc PrethodnaStrana}" Padding="10 2">&lt;</Button>
                         <TextBlock x:Name="StranaKnjigeText" Margin="12 0" VerticalAlignment="Center"/>
-                        <Button Click="SledecaKnjige_Click" ToolTip="Sljedeća stranica" Padding="10 2">&gt;</Button>
+                        <Button Click="SledecaKnjige_Click" ToolTip="{ns:Loc SljedecaStrana}" Padding="10 2">&gt;</Button>
                     </StackPanel>
                     <DataGrid ItemsSource="{Binding Knjige}"
                               SelectedItem="{Binding SelectedKnjiga}"
@@ -202,11 +208,11 @@
                               IsReadOnly="True"
                               Sorting="KnjigeGrid_Sorting">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
-                            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
-                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="*"/>
-                            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
-                            <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Isbn}" Binding="{Binding Isbn}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Naziv}" Binding="{Binding Naziv}" Width="2*"/>
+                            <DataGridTextColumn Header="{ns:Loc Cena}" Binding="{Binding Cena, StringFormat=N2}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc GodinaIzdanja}" Binding="{Binding GodinaIzdanja}" Width="*"/>
+                            <DataGridTextColumn Header="{ns:Loc Zanr}" Binding="{Binding Zanr}" Width="*"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>

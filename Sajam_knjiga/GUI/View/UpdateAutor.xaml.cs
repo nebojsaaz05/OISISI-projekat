@@ -1,4 +1,5 @@
 ﻿using GUI.DTO;
+using GUI.Localization;
 using Sajam_knjiga.Core.Controller;
 using Sajam_knjiga.Core.Model;
 using System.Windows;
@@ -29,7 +30,7 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Autor ne može biti izmijenjen. Nisu sva polja validno popunjena.");
+                MessageBox.Show(TranslationSource.Instance["AutorNijeIzmijenjen"]);
             }
             
         }

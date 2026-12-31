@@ -4,28 +4,29 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GUI.View"
+        xmlns:ns="clr-namespace:GUI.Localization"
         mc:Ignorable="d"
-        Title="Autori sa liste želja" Height="450" Width="600"
+        Title="{ns:Loc AutoriSaListeZelja}" Height="450" Width="600"
         WindowStartupLocation="CenterOwner">
     <DockPanel Margin="10">
         <TextBlock x:Name="NaslovText" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0 0 0 8"/>
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 8">
-            <TextBox x:Name="PretragaTextBox" Width="220" ToolTip="Prezime, ili: prezime, ime"/>
-            <Button Click="Pretraga_Click" Margin="6 0 0 0" Padding="10 2">Pretraži</Button>
+            <TextBox x:Name="PretragaTextBox" Width="220" ToolTip="{ns:Loc PretragaAutoraTip}"/>
+            <Button Click="Pretraga_Click" Margin="6 0 0 0" Padding="10 2" Content="{ns:Loc Pretrazi}"/>
         </StackPanel>
 
         <Button DockPanel.Dock="Bottom" HorizontalAlignment="Right" Margin="0 8 0 0" Padding="14 2"
-                Click="Zatvori_Click">Zatvori</Button>
+        Click="Zatvori_Click" Content="{ns:Loc Zatvori}"/>
 
         <DataGrid ItemsSource="{Binding Autori}"
                   AutoGenerateColumns="False"
                   SelectionMode="Single"
                   IsReadOnly="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*"/>
+                <DataGridTextColumn Header="{ns:Loc Ime}" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Prezime}" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="{ns:Loc Email}" Binding="{Binding Email}" Width="2*"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

@@ -1,4 +1,5 @@
-﻿using Sajam_knjiga.Core.Model;
+﻿using GUI.Localization;
+using Sajam_knjiga.Core.Model;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 
@@ -174,33 +175,33 @@ namespace GUI.DTO
         {
             get
             {
-                if (columnName == "Ime" && string.IsNullOrEmpty(Ime)) return "Ime je obavezno";
-                if (columnName == "Prezime" && string.IsNullOrEmpty(Prezime)) return "Prezime je obavezno";
-                if (columnName == "Telefon" && string.IsNullOrEmpty(Telefon)) return "Telefon je obavezan";
-                if (columnName == "BrojLicneKarte" && string.IsNullOrEmpty(BrojLicneKarte)) return "Broj lične karte je obavezan";
-                if (columnName == "Ulica" && string.IsNullOrEmpty(Ulica)) return "Ulica je obavezna";
-                if (columnName == "Broj" && string.IsNullOrEmpty(Broj)) return "Broj je obavezan";
-                if (columnName == "Grad" && string.IsNullOrEmpty(Grad)) return "Grad je obavezan";
-                if (columnName == "Drzava" && string.IsNullOrEmpty(Drzava)) return "Država je obavezna";
+                if (columnName == "Ime" && string.IsNullOrEmpty(Ime)) return TranslationSource.Instance["ImeObavezno"];
+                if (columnName == "Prezime" && string.IsNullOrEmpty(Prezime)) return TranslationSource.Instance["PrezimeObavezno"];
+                if (columnName == "Telefon" && string.IsNullOrEmpty(Telefon)) return TranslationSource.Instance["TelefonObavezan"];
+                if (columnName == "BrojLicneKarte" && string.IsNullOrEmpty(BrojLicneKarte)) return TranslationSource.Instance["BrojLicneKarteObavezan"];
+                if (columnName == "Ulica" && string.IsNullOrEmpty(Ulica)) return TranslationSource.Instance["UlicaObavezna"];
+                if (columnName == "Broj" && string.IsNullOrEmpty(Broj)) return TranslationSource.Instance["BrojObavezan"];
+                if (columnName == "Grad" && string.IsNullOrEmpty(Grad)) return TranslationSource.Instance["GradObavezan"];
+                if (columnName == "Drzava" && string.IsNullOrEmpty(Drzava)) return TranslationSource.Instance["DrzavaObavezna"];
 
                 if (columnName == "Email")
                 {
                     if (string.IsNullOrEmpty(Email))
-                        return "E-mail je obavezan";
+                        return TranslationSource.Instance["EmailObavezan"];
 
                     Match match = _EmailRegex.Match(Email);
                     if (!match.Success)
-                        return "E-mail nije u ispravnom formatu";
+                        return TranslationSource.Instance["EmailFormat"];
                 }
                 else if (columnName == "GodineIskustva")
                 {
                     if (GodineIskustva < 0)
-                        return "Godine iskustva ne mogu biti negativne";
+                        return TranslationSource.Instance["GodineNegativne"];
                 }
                 else if (columnName == "DatumRodjenja")
                 {
                     if (DatumRodjenja > DateTime.Today)
-                        return "Datum rođenja ne može biti u budućnosti";
+                        return TranslationSource.Instance["DatumBuducnost"];
                 }
                 return null;
             }
