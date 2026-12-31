@@ -330,7 +330,7 @@ namespace GUI
             e.Handled = true;   // tabela ne sortira sama (samo vidljivu stranicu), nego sortiramo sve u DAO-u
 
             string kriterijum = e.Column.SortMemberPath;   // ime svojstva iz Binding-a kolone, npr. "Prezime"
-            if (_sortAutori == kriterijum)
+            if (_sortKnjige == kriterijum)
                 _smjerKnjige = _smjerKnjige == SortDirection.Ascending ? SortDirection.Descending : SortDirection.Ascending;
             else
             {

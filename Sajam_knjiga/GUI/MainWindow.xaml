@@ -193,7 +193,8 @@
                               SelectedItem="{Binding SelectedKnjiga}"
                               AutoGenerateColumns="False"
                               SelectionMode="Single"
-                              IsReadOnly="True">
+                              IsReadOnly="True"
+                              Sorting="KnjigeGrid_Sorting">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
                             <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
