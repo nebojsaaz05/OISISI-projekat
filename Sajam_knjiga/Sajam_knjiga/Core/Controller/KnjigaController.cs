@@ -55,5 +55,15 @@ namespace Sajam_knjiga.Core.Controller
         {
             return _knjigaDao.SearchKnjige(upit);
         }
+
+        public List<Knjiga> GetKnjige(string upit, string sortCriteria, SortDirection sortDirection, int page, int pageSize)
+        {
+            return _knjigaDao.GetKnjige(upit, sortCriteria, sortDirection, page, pageSize);
+        }
+
+        public int CountKnjige(string upit)
+        {
+            return _knjigaDao.CountKnjige(upit);
+        }
     }
 }

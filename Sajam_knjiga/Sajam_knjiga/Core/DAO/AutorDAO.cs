@@ -107,4 +107,36 @@ public class AutorDAO
         return _autori.Where(a => a.Prezime.ToLower().Contains(prezime)
                            && a.Ime.ToLower().Contains(ime)).ToList();
     }
+
+    // Sortiranje i paginacija (8.20), po uzoru na GetAllVehicles iz VehiclesDAO
+    // Razlika: krece od rezultata pretrage, da pretraga, sortiranje i paginacija rade zajedno.
+    public List<Autor> GetAutori(string upit, string sortCriteria, SortDirection sortDirection, int page, int pageSize)
+    {
+        IEnumerable<Autor> autori = SearchAutori(upit);
+
+        switch (sortCriteria)
+        {
+            case "Ime":
+                autori = autori.OrderBy(x => x.Ime);
+                break;
+            case "Prezime":
+                autori = autori.OrderBy(x => x.Prezime);
+                break;
+            case "Email":
+                autori = autori.OrderBy(x => x.Email);
+                break;
+        }
+
+        if (sortDirection == SortDirection.Descending)
+            autori = autori.Reverse();
+
+        autori = autori.Skip((page - 1) * pageSize).Take(pageSize);
+
+        return autori.ToList();
+    }
+
+    public int CountAutori(string upit)
+    {
+        return SearchAutori(upit).Count;
+    }
 }
