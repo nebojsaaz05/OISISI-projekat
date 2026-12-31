@@ -93,6 +93,8 @@ public class AutorDAO
         _storage.Save(_autori);
     }
 
+    // Pretraga (8.19) VehiclesDAO
+    // Where, Split, Trim, ToLower i Contains: Microsoft dok.
     public List<Autor> SearchAutori(string upit)
     {
         if (string.IsNullOrWhiteSpace(upit)) return _autori;
