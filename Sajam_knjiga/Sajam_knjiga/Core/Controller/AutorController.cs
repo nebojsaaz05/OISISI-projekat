@@ -85,5 +85,20 @@ namespace Sajam_knjiga.Core.Controller
 
             return _autorDao.GetAutoriZaKnjige(knjigaIds, upit);
         }
+
+        public Autor? GetAutorKnjige(int knjigaId)
+        {
+            return _autorDao.GetAutorKnjige(knjigaId);
+        }
+
+        public void DodajAutoraNaKnjigu(int autorId, int knjigaId)
+        {
+            _autorDao.DodajAutoraNaKnjigu(autorId, knjigaId);
+        }
+
+        public void UkloniAutoraSaKnjige(int autorId, int knjigaId)
+        {
+            _autorDao.UkloniAutoraSaKnjige(autorId, knjigaId);
+        }
     }
 }

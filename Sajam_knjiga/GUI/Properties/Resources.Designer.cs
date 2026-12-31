@@ -61,6 +61,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Autor.
+        /// </summary>
+        public static string Autor {
+            get {
+                return ResourceManager.GetString("Autor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Autori.
         /// </summary>
         public static string Autori {
@@ -201,6 +210,15 @@ namespace GUI.Properties {
         public static string Dodaj {
             get {
                 return ResourceManager.GetString("Dodaj", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dodaj autora na knjigu.
+        /// </summary>
+        public static string DodajAutoraTip {
+            get {
+                return ResourceManager.GetString("DodajAutoraTip", resourceCulture);
             }
         }
         
@@ -349,6 +367,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Izaberite autora iz liste!.
+        /// </summary>
+        public static string IzaberiAutoraIzListe {
+            get {
+                return ResourceManager.GetString("IzaberiAutoraIzListe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Izaberite autora kog želite da izmijenite!.
         /// </summary>
         public static string IzaberiAutoraIzmena {
@@ -466,6 +493,15 @@ namespace GUI.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Odaberi autora.
+        /// </summary>
+        public static string OdaberiAutora {
+            get {
+                return ResourceManager.GetString("OdaberiAutora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Odustani.
         /// </summary>
         public static string Odustani {
@@ -507,6 +543,15 @@ namespace GUI.Properties {
         public static string PotvrdaBrisanjaKnjige {
             get {
                 return ResourceManager.GetString("PotvrdaBrisanjaKnjige", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Da li ste sigurni da želite da uklonite autora sa knjige?.
+        /// </summary>
+        public static string PotvrdaUklanjanjaAutora {
+            get {
+                return ResourceManager.GetString("PotvrdaUklanjanjaAutora", resourceCulture);
             }
         }
         
@@ -615,6 +660,24 @@ namespace GUI.Properties {
         public static string TelefonObavezan {
             get {
                 return ResourceManager.GetString("TelefonObavezan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uklanjanje autora.
+        /// </summary>
+        public static string UklanjanjeAutora {
+            get {
+                return ResourceManager.GetString("UklanjanjeAutora", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ukloni autora sa knjige.
+        /// </summary>
+        public static string UkloniAutoraTip {
+            get {
+                return ResourceManager.GetString("UkloniAutoraTip", resourceCulture);
             }
         }
         
