@@ -237,4 +237,82 @@
 	<data name="Jezik" xml:space="preserve">
     <value>_Jezik</value>
   </data>
+	<data name="Strana" xml:space="preserve">
+    <value>Strana {0} / {1}</value>
+  </data>
+	<data name="PosetilacNaslov" xml:space="preserve">
+    <value>Posetilac: {0} {1}</value>
+  </data>
+	<data name="IzaberiAutoraIzmena" xml:space="preserve">
+    <value>Izaberite autora kog želite da izmijenite!</value>
+  </data>
+	<data name="IzaberiKnjiguIzmena" xml:space="preserve">
+    <value>Izaberite knjigu koju želite da izmijenite!</value>
+  </data>
+	<data name="IzaberiAutoraBrisanje" xml:space="preserve">
+    <value>Izaberite autora kog želite da obrišete!</value>
+  </data>
+	<data name="IzaberiKnjiguBrisanje" xml:space="preserve">
+    <value>Izaberite knjigu koju želite da obrišete!</value>
+  </data>
+	<data name="PotvrdaBrisanjaAutora" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete autora?</value>
+  </data>
+	<data name="PotvrdaBrisanjaKnjige" xml:space="preserve">
+    <value>Da li ste sigurni da želite da obrišete knjigu?</value>
+  </data>
+	<data name="BrisanjeAutora" xml:space="preserve">
+    <value>Brisanje autora</value>
+  </data>
+	<data name="BrisanjeKnjige" xml:space="preserve">
+    <value>Brisanje knjige</value>
+  </data>
+	<data name="IzaberiTabPosetioci" xml:space="preserve">
+    <value>Izaberite tab Posetioci i označite posetioca.</value>
+  </data>
+	<data name="IzaberiPosetiocaListaZelja" xml:space="preserve">
+    <value>Izaberite posetioca čije autore sa liste želja želite da vidite!</value>
+  </data>
+	<data name="AutorNijeDodat" xml:space="preserve">
+    <value>Autor ne može biti dodat. Nisu sva polja validno popunjena.</value>
+  </data>
+	<data name="AutorNijeIzmijenjen" xml:space="preserve">
+    <value>Autor ne može biti izmijenjen. Nisu sva polja validno popunjena.</value>
+  </data>
+	<data name="ImeObavezno" xml:space="preserve">
+    <value>Ime je obavezno</value>
+  </data>
+	<data name="PrezimeObavezno" xml:space="preserve">
+    <value>Prezime je obavezno</value>
+  </data>
+	<data name="TelefonObavezan" xml:space="preserve">
+    <value>Telefon je obavezan</value>
+  </data>
+	<data name="BrojLicneKarteObavezan" xml:space="preserve">
+    <value>Broj lične karte je obavezan</value>
+  </data>
+	<data name="UlicaObavezna" xml:space="preserve">
+    <value>Ulica je obavezna</value>
+  </data>
+	<data name="BrojObavezan" xml:space="preserve">
+    <value>Broj je obavezan</value>
+  </data>
+	<data name="GradObavezan" xml:space="preserve">
+    <value>Grad je obavezan</value>
+  </data>
+	<data name="DrzavaObavezna" xml:space="preserve">
+    <value>Država je obavezna</value>
+  </data>
+	<data name="EmailObavezan" xml:space="preserve">
+    <value>E-mail je obavezan</value>
+  </data>
+	<data name="EmailFormat" xml:space="preserve">
+    <value>E-mail nije u ispravnom formatu</value>
+  </data>
+	<data name="GodineNegativne" xml:space="preserve">
+    <value>Godine iskustva ne mogu biti negativne</value>
+  </data>
+	<data name="DatumBuducnost" xml:space="preserve">
+    <value>Datum rođenja ne može biti u budućnosti</value>
+  </data>
 </root>

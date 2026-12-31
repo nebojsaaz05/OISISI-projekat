@@ -237,4 +237,82 @@
 	<data name="Jezik" xml:space="preserve">
     <value>_Language</value>
   </data>
+	<data name="Strana" xml:space="preserve">
+    <value>Page {0} / {1}</value>
+  </data>
+	<data name="PosetilacNaslov" xml:space="preserve">
+    <value>Visitor: {0} {1}</value>
+  </data>
+	<data name="IzaberiAutoraIzmena" xml:space="preserve">
+    <value>Select the author you want to edit!</value>
+  </data>
+	<data name="IzaberiKnjiguIzmena" xml:space="preserve">
+    <value>Select the book you want to edit!</value>
+  </data>
+	<data name="IzaberiAutoraBrisanje" xml:space="preserve">
+    <value>Select the author you want to delete!</value>
+  </data>
+	<data name="IzaberiKnjiguBrisanje" xml:space="preserve">
+    <value>Select the book you want to delete!</value>
+  </data>
+	<data name="PotvrdaBrisanjaAutora" xml:space="preserve">
+    <value>Are you sure you want to delete the author?</value>
+  </data>
+	<data name="PotvrdaBrisanjaKnjige" xml:space="preserve">
+    <value>Are you sure you want to delete the book?</value>
+  </data>
+	<data name="BrisanjeAutora" xml:space="preserve">
+    <value>Delete author</value>
+  </data>
+	<data name="BrisanjeKnjige" xml:space="preserve">
+    <value>Delete book</value>
+  </data>
+	<data name="IzaberiTabPosetioci" xml:space="preserve">
+    <value>Open the Visitors tab and select a visitor.</value>
+  </data>
+	<data name="IzaberiPosetiocaListaZelja" xml:space="preserve">
+    <value>Select the visitor whose wish list authors you want to see!</value>
+  </data>
+	<data name="AutorNijeDodat" xml:space="preserve">
+    <value>The author cannot be added. Not all fields are filled in correctly.</value>
+  </data>
+	<data name="AutorNijeIzmijenjen" xml:space="preserve">
+    <value>The author cannot be edited. Not all fields are filled in correctly.</value>
+  </data>
+	<data name="ImeObavezno" xml:space="preserve">
+    <value>First name is required</value>
+  </data>
+	<data name="PrezimeObavezno" xml:space="preserve">
+    <value>Last name is required</value>
+  </data>
+	<data name="TelefonObavezan" xml:space="preserve">
+    <value>Phone is required</value>
+  </data>
+	<data name="BrojLicneKarteObavezan" xml:space="preserve">
+    <value>ID card number is required</value>
+  </data>
+	<data name="UlicaObavezna" xml:space="preserve">
+    <value>Street is required</value>
+  </data>
+	<data name="BrojObavezan" xml:space="preserve">
+    <value>Number is required</value>
+  </data>
+	<data name="GradObavezan" xml:space="preserve">
+    <value>City is required</value>
+  </data>
+	<data name="DrzavaObavezna" xml:space="preserve">
+    <value>Country is required</value>
+  </data>
+	<data name="EmailObavezan" xml:space="preserve">
+    <value>E-mail is required</value>
+  </data>
+	<data name="EmailFormat" xml:space="preserve">
+    <value>E-mail is not in a valid format</value>
+  </data>
+	<data name="GodineNegativne" xml:space="preserve">
+    <value>Years of experience cannot be negative</value>
+  </data>
+	<data name="DatumBuducnost" xml:space="preserve">
+    <value>Date of birth cannot be in the future</value>
+  </data>
 </root>

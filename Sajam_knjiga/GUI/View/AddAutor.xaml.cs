@@ -1,6 +1,7 @@
 ﻿using GUI.DTO;
 using Sajam_knjiga.Core.Controller;
 using System.Windows;
+using GUI.Localization;
 
 // Po uzoru na AddVehicle iz MVCExample (vjezbe 7)
 namespace GUI.View
@@ -28,7 +29,7 @@ namespace GUI.View
             }
             else
             {
-                MessageBox.Show("Autor ne može biti dodat. Nisu sva polja validno popunjena.");
+                MessageBox.Show(TranslationSource.Instance["AutorNijeDodat"]);
             }
         }
 
